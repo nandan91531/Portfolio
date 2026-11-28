@@ -32,7 +32,7 @@ export default function Skills() {
         {Object.entries(skills).map(([category, items], idx) => (
           <TiltCard
             key={idx}
-            className={`p-5 rounded-2xl bg-[#0e1322] border border-slate-800 hover:border-slate-700 transition-all shadow-xl ${
+            className={`p-5 rounded-2xl bg-[#0e1322] border border-slate-800 hover:border-sky-500/40 hover:shadow-[0_8px_30px_rgba(56,189,248,0.1)] transition-all shadow-xl ${
               idx === 0 ? 'md:col-span-2' : ''
             }`}
           >

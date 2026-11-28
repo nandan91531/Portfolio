@@ -24,7 +24,7 @@ export default function Projects() {
         {projects.map((proj, idx) => (
           <TiltCard
             key={idx}
-            className="rounded-2xl p-6 sm:p-7 bg-[#0e1322] border border-slate-800 hover:border-slate-700 transition-all shadow-xl"
+            className="rounded-2xl p-6 sm:p-7 bg-[#0e1322] border border-slate-800 hover:border-sky-500/40 hover:shadow-[0_8px_30px_rgba(56,189,248,0.12)] transition-all shadow-xl"
           >
             {/* Title & Timeline */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">

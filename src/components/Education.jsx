@@ -95,7 +95,7 @@ export default function Education() {
           {education.map((edu, idx) => (
             <TiltCard
               key={idx}
-              className="p-5 rounded-2xl bg-[#0e1322] border border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-lg"
+              className="p-5 rounded-2xl bg-[#0e1322] border border-slate-800 hover:border-sky-500/40 hover:shadow-[0_8px_30px_rgba(56,189,248,0.1)] transition-all flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-lg"
             >
               <div className="flex items-center gap-4">
                 {edu.logo && (
@@ -146,7 +146,7 @@ export default function Education() {
           {leadership.map((item, idx) => (
             <TiltCard
               key={idx}
-              className="p-5 rounded-2xl bg-[#0e1322] border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition-all shadow-lg"
+              className="p-5 rounded-2xl bg-[#0e1322] border border-slate-800 hover:border-sky-500/40 hover:shadow-[0_8px_30px_rgba(56,189,248,0.1)] flex flex-col justify-between transition-all shadow-lg"
             >
               <div>
                 {/* Header: Small Micro-Graphic on Left, Compact Tag on Right */}
@@ -181,7 +181,7 @@ export default function Education() {
             {certifications.map((c, idx) => (
               <li
                 key={idx}
-                className="p-3.5 rounded-xl bg-[#0e1322] border border-slate-800 hover:border-slate-700 transition-all flex items-center justify-between gap-3 text-xs shadow-md"
+                className="p-3.5 rounded-xl bg-[#0e1322] border border-slate-800 hover:border-sky-500/40 hover:bg-[#12192d] transition-all flex items-center justify-between gap-3 text-xs shadow-md"
               >
                 <div className="flex items-center gap-3">
                   {c.logo && (

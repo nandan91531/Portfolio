@@ -8,7 +8,7 @@ export default function ThreeCanvas() {
     const currentMount = mountRef.current;
     if (!currentMount) return;
 
-    // 1. Scene, Camera, Renderer
+    // 1. Scene, Camera, High-Performance WebGL Renderer
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
       55,
@@ -27,23 +27,24 @@ export default function ThreeCanvas() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     currentMount.appendChild(renderer.domElement);
 
-    // 2. High-Tech Neural Network Constellation
-    const particleCount = 120;
+    // 2. High-Tech Neural Network Constellation Settings
+    const particleCount = 110;
     const boxSize = 75;
     const maxDistance = 14;
-    const maxLines = 600;
+    const maxLines = 500;
+    const photonCount = 28;
 
     const particlesData = [];
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
 
-    // High-visibility futuristic cyber palette
+    // Futuristic AI Palette
     const palette = [
-      new THREE.Color(0x38bdf8), // Electric Sky Blue
-      new THREE.Color(0x818cf8), // Neon Indigo
+      new THREE.Color(0x38bdf8), // Sky Cyan
+      new THREE.Color(0x818cf8), // Electric Indigo
       new THREE.Color(0xc084fc), // Soft Violet
-      new THREE.Color(0x2dd4bf), // Bright Mint / Teal
-      new THREE.Color(0x60a5fa), // Royal Cyan
+      new THREE.Color(0x34d399), // Mint Emerald
+      new THREE.Color(0x60a5fa), // Royal Azure
     ];
 
     for (let i = 0; i < particleCount; i++) {
@@ -64,38 +65,42 @@ export default function ThreeCanvas() {
         x,
         y,
         z,
-        vx: (Math.random() - 0.5) * 0.05,
-        vy: (Math.random() - 0.5) * 0.05,
-        vz: (Math.random() - 0.5) * 0.04,
+        vx: (Math.random() - 0.5) * 0.045,
+        vy: (Math.random() - 0.5) * 0.045,
+        vz: (Math.random() - 0.5) * 0.035,
         color: col,
       });
     }
 
-    // Glowing Particle Texture
-    const canvas = document.createElement('canvas');
-    canvas.width = 64;
-    canvas.height = 64;
-    const ctx = canvas.getContext('2d');
-    const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-    grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-    grad.addColorStop(0.2, 'rgba(56, 189, 248, 0.95)');
-    grad.addColorStop(0.5, 'rgba(129, 140, 248, 0.45)');
-    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 64, 64);
-    const pointTexture = new THREE.CanvasTexture(canvas);
+    // Circular Glowing Texture Generator
+    const createGlowTexture = (innerColor, outerColor) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 64;
+      canvas.height = 64;
+      const ctx = canvas.getContext('2d');
+      const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0, innerColor);
+      grad.addColorStop(0.3, outerColor);
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 64, 64);
+      return new THREE.CanvasTexture(canvas);
+    };
 
-    // Particle Geometry & Points Object
+    const nodeTexture = createGlowTexture('rgba(255, 255, 255, 1)', 'rgba(56, 189, 248, 0.7)');
+    const photonTexture = createGlowTexture('rgba(255, 255, 255, 1)', 'rgba(52, 211, 153, 0.9)');
+
+    // 3. Node Points Object
     const particleGeometry = new THREE.BufferGeometry();
     particleGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3).setUsage(THREE.DynamicDrawUsage));
     particleGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
     const particleMaterial = new THREE.PointsMaterial({
-      size: 2.2,
-      map: pointTexture,
+      size: 2.4,
+      map: nodeTexture,
       vertexColors: true,
       transparent: true,
-      opacity: 0.9,
+      opacity: 0.95,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -103,7 +108,7 @@ export default function ThreeCanvas() {
     const pointCloud = new THREE.Points(particleGeometry, particleMaterial);
     scene.add(pointCloud);
 
-    // Connecting Lines Geometry & Segments Object
+    // 4. Connecting Synapse Lines
     const linePositions = new Float32Array(maxLines * 6);
     const lineColors = new Float32Array(maxLines * 6);
 
@@ -121,14 +126,54 @@ export default function ThreeCanvas() {
     const lineSegments = new THREE.LineSegments(linesGeometry, linesMaterial);
     scene.add(lineSegments);
 
-    // Ambient Star Dust (Background Layer for deep 3D space)
+    // 5. Data Photon Energy Packets (Pulses shooting along lines)
+    const photonPositions = new Float32Array(photonCount * 3);
+    const photonColors = new Float32Array(photonCount * 3);
+    const photonsData = [];
+
+    for (let i = 0; i < photonCount; i++) {
+      photonPositions[i * 3] = 0;
+      photonPositions[i * 3 + 1] = 0;
+      photonPositions[i * 3 + 2] = 0;
+
+      photonColors[i * 3] = 0.4;
+      photonColors[i * 3 + 1] = 0.95;
+      photonColors[i * 3 + 2] = 0.9;
+
+      photonsData.push({
+        p1Idx: 0,
+        p2Idx: 1,
+        progress: Math.random(),
+        speed: 0.015 + Math.random() * 0.02,
+        active: false,
+      });
+    }
+
+    const photonGeometry = new THREE.BufferGeometry();
+    photonGeometry.setAttribute('position', new THREE.BufferAttribute(photonPositions, 3).setUsage(THREE.DynamicDrawUsage));
+    photonGeometry.setAttribute('color', new THREE.BufferAttribute(photonColors, 3));
+
+    const photonMaterial = new THREE.PointsMaterial({
+      size: 3.2,
+      map: photonTexture,
+      vertexColors: true,
+      transparent: true,
+      opacity: 1,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+
+    const photonCloud = new THREE.Points(photonGeometry, photonMaterial);
+    scene.add(photonCloud);
+
+    // 6. Ambient Cosmic Star Dust (Deep background depth)
     const starCount = 350;
     const starPositions = new Float32Array(starCount * 3);
     const starColors = new Float32Array(starCount * 3);
     for (let i = 0; i < starCount; i++) {
-      starPositions[i * 3] = (Math.random() - 0.5) * 120;
-      starPositions[i * 3 + 1] = (Math.random() - 0.5) * 120;
-      starPositions[i * 3 + 2] = -20 - Math.random() * 40;
+      starPositions[i * 3] = (Math.random() - 0.5) * 130;
+      starPositions[i * 3 + 1] = (Math.random() - 0.5) * 130;
+      starPositions[i * 3 + 2] = -25 - Math.random() * 45;
 
       const starCol = palette[Math.floor(Math.random() * palette.length)];
       starColors[i * 3] = starCol.r;
@@ -139,11 +184,11 @@ export default function ThreeCanvas() {
     starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
     starGeometry.setAttribute('color', new THREE.BufferAttribute(starColors, 3));
     const starMaterial = new THREE.PointsMaterial({
-      size: 1.2,
-      map: pointTexture,
+      size: 1.3,
+      map: nodeTexture,
       vertexColors: true,
       transparent: true,
-      opacity: 0.5,
+      opacity: 0.55,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -189,11 +234,11 @@ export default function ThreeCanvas() {
       camera.position.y += (-targetY - camera.position.y) * 0.04;
       camera.lookAt(0, 0, 0);
 
-      // Gentle continuous rotation
-      scene.rotation.y = elapsed * 0.025;
-      starField.rotation.y = -elapsed * 0.01;
+      // Subtle celestial rotation
+      scene.rotation.y = elapsed * 0.02;
+      starField.rotation.y = -elapsed * 0.008;
 
-      // Update particles
+      // Update particle positions
       const halfBox = boxSize / 2;
       for (let i = 0; i < particleCount; i++) {
         const p = particlesData[i];
@@ -213,6 +258,7 @@ export default function ThreeCanvas() {
 
       // Dynamic Constellation Connections
       let vertexIdx = 0;
+      const connectedPairs = [];
       const maxDistanceSq = maxDistance * maxDistance;
 
       for (let i = 0; i < particleCount; i++) {
@@ -225,9 +271,8 @@ export default function ThreeCanvas() {
           const distSq = dx * dx + dy * dy + dz * dz;
 
           if (distSq < maxDistanceSq && vertexIdx < maxLines * 6 - 6) {
-            // Enhanced line opacity calculation for vibrant, crisp lines
             const ratio = 1 - Math.sqrt(distSq) / maxDistance;
-            const alpha = ratio * 0.6; // High visibility glow
+            const alpha = ratio * 0.65; // High-visibility glowing line
 
             // Vertex 1
             linePositions[vertexIdx] = p1.x;
@@ -246,6 +291,8 @@ export default function ThreeCanvas() {
             lineColors[vertexIdx + 1] = p2.color.g * alpha;
             lineColors[vertexIdx + 2] = p2.color.b * alpha;
             vertexIdx += 3;
+
+            connectedPairs.push({ i, j });
           }
         }
       }
@@ -253,6 +300,31 @@ export default function ThreeCanvas() {
       linesGeometry.setDrawRange(0, vertexIdx / 3);
       linesGeometry.attributes.position.needsUpdate = true;
       linesGeometry.attributes.color.needsUpdate = true;
+
+      // Update Data Photon Pulses along active connections
+      if (connectedPairs.length > 0) {
+        for (let k = 0; k < photonCount; k++) {
+          const photon = photonsData[k];
+          photon.progress += photon.speed * (delta * 60);
+
+          if (photon.progress >= 1 || !photon.active) {
+            const randomPair = connectedPairs[Math.floor(Math.random() * connectedPairs.length)];
+            photon.p1Idx = randomPair.i;
+            photon.p2Idx = randomPair.j;
+            photon.progress = 0;
+            photon.active = true;
+          }
+
+          const p1 = particlesData[photon.p1Idx];
+          const p2 = particlesData[photon.p2Idx];
+          const t = photon.progress;
+
+          photonPositions[k * 3] = p1.x + (p2.x - p1.x) * t;
+          photonPositions[k * 3 + 1] = p1.y + (p2.y - p1.y) * t;
+          photonPositions[k * 3 + 2] = p1.z + (p2.z - p1.z) * t;
+        }
+        photonGeometry.attributes.position.needsUpdate = true;
+      }
 
       renderer.render(scene, camera);
     };
@@ -270,9 +342,12 @@ export default function ThreeCanvas() {
 
       particleGeometry.dispose();
       particleMaterial.dispose();
-      pointTexture.dispose();
+      nodeTexture.dispose();
+      photonTexture.dispose();
       linesGeometry.dispose();
       linesMaterial.dispose();
+      photonGeometry.dispose();
+      photonMaterial.dispose();
       starGeometry.dispose();
       starMaterial.dispose();
       renderer.dispose();

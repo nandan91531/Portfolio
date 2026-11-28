@@ -1,17 +1,55 @@
 import React, { useState } from 'react';
-import { Github, Linkedin, Mail, ArrowUpRight, Copy, Check, FileText, MapPin, Sparkles, Code2, Bot, Layers, Download, Terminal, CheckCircle2, Cpu } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowUpRight, Copy, Check, FileText, MapPin, Sparkles, Code2, Bot, Layers, Download, Terminal, CheckCircle2, Cpu, Award, GitPullRequest } from 'lucide-react';
 import { personal, stats } from '../data/portfolioData';
 import nandanPhoto from '../assets/nandan.jpg';
 import TiltCard from './TiltCard';
 
 export default function Header({ onOpenResume }) {
   const [copied, setCopied] = useState(false);
+  const [copiedCode, setCopiedCode] = useState(false);
   const [activeTab, setActiveTab] = useState('engineer.py');
 
   const copyEmail = () => {
     navigator.clipboard.writeText(personal.email);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const codeSnippets = {
+    'engineer.py': `from dataclasses import dataclass, field
+from typing import List
+
+@dataclass(frozen=True)
+class AIEngineer:
+    name: str = "Nandan Kumar Sharma"
+    stack: List[str] = field(default_factory=lambda: [
+        "Python", "LangGraph", "ChromaDB", "FastAPI", "Docker"
+    ])
+
+    def verify_systems(self) -> dict:
+        return {"reproducibility": True, "type_safety": True, "status": "Production Ready"}`,
+    'haystack_patch.py': `# deepset-ai/haystack PR #13755
+from dataclasses import replace
+
+def update_by_filter(self, filters, meta):
+    # Bugfix: enforce pure immutable isolation
+    updated_doc = replace(doc, meta={**doc.meta, **meta})
+    self._storage[doc_id] = updated_doc
+    # Result: 421 passed, 8 skipped`,
+    'agents.py': `# TripMate AI: Multi-Agent Supervisor Graph
+from langgraph.graph import StateGraph, END
+
+workflow = StateGraph(AgentState)
+workflow.add_node("supervisor", supervisor_agent)
+workflow.add_node("hotel_specialist", hotel_agent)
+workflow.add_node("flight_specialist", flight_agent)
+workflow.add_conditional_edges("supervisor", route_tools)`
+  };
+
+  const copyActiveCode = () => {
+    navigator.clipboard.writeText(codeSnippets[activeTab]);
+    setCopiedCode(true);
+    setTimeout(() => setCopiedCode(false), 2000);
   };
 
   return (
@@ -33,7 +71,7 @@ export default function Header({ onOpenResume }) {
           </div>
 
           {/* Name & Headline */}
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight font-display text-white mb-2">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight font-display bg-gradient-to-r from-white via-slate-100 to-sky-400 bg-clip-text text-transparent mb-2">
             {personal.name}
           </h1>
           <p className="text-base sm:text-lg font-medium text-slate-200 mb-4 flex flex-wrap items-center gap-2">
@@ -207,9 +245,28 @@ export default function Header({ onOpenResume }) {
             </div>
           </div>
 
-          <span className="text-[11px] font-mono text-slate-400 hidden sm:inline">
-            Python 3.12 / Typed OOP
-          </span>
+          <div className="flex items-center gap-3">
+            <span className="text-[11px] font-mono text-slate-400 hidden sm:inline">
+              Python 3.12 / Typed OOP
+            </span>
+            <button
+              onClick={copyActiveCode}
+              className="px-2.5 py-1 rounded bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white text-[11px] font-mono flex items-center gap-1.5 transition-colors border border-slate-700/60"
+              title="Copy snippet"
+            >
+              {copiedCode ? (
+                <>
+                  <Check className="w-3 h-3 text-emerald-400" />
+                  <span className="text-emerald-400 font-semibold">Copied!</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-3 h-3 text-slate-400" />
+                  <span>Copy</span>
+                </>
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Code Body */}
@@ -269,10 +326,17 @@ export default function Header({ onOpenResume }) {
         {stats.map((s, idx) => (
           <TiltCard
             key={idx}
-            className="p-4 rounded-xl bg-[#0e1322] border border-slate-800 shadow-lg"
+            className="p-5 rounded-xl bg-[#0e1322] border border-slate-800 hover:border-slate-700 shadow-xl relative overflow-hidden group transition-all"
           >
-            <div className="text-2xl sm:text-3xl font-extrabold font-mono text-white mb-0.5">
-              {s.value}
+            <div className="flex items-center justify-between mb-2">
+              <div className="text-2xl sm:text-3xl font-extrabold font-mono text-white group-hover:text-sky-400 transition-colors">
+                {s.value}
+              </div>
+              <div className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 group-hover:text-sky-400 group-hover:border-sky-500/30 transition-colors">
+                {idx === 0 && <Terminal className="w-4 h-4 text-sky-400" />}
+                {idx === 1 && <GitPullRequest className="w-4 h-4 text-emerald-400" />}
+                {idx === 2 && <Award className="w-4 h-4 text-amber-400" />}
+              </div>
             </div>
             <div className="text-xs font-semibold text-slate-300">{s.label}</div>
           </TiltCard>

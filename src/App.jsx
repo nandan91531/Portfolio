@@ -42,25 +42,25 @@ export default function App() {
 
       {/* 3. Luminous Atmospheric Aurora Beams across the top */}
       <div 
-        className="fixed top-0 inset-x-0 h-[520px] pointer-events-none z-0 bg-[radial-gradient(ellipse_90%_70%_at_50%_-20%,rgba(56,189,248,0.22),rgba(99,102,241,0.18),rgba(168,85,247,0.1),transparent_80%)]" 
+        className="fixed top-0 inset-x-0 h-[520px] pointer-events-none z-0 bg-[radial-gradient(ellipse_95%_75%_at_50%_-20%,rgba(56,189,248,0.24),rgba(99,102,241,0.18),rgba(168,85,247,0.12),transparent_80%)] animate-pulse-subtle" 
         aria-hidden="true" 
       />
 
-      {/* Glowing Ambient Corner Orbs */}
+      {/* Glowing Ambient Corner Orbs with Organic Float */}
       <div 
-        className="fixed -top-10 -left-20 w-[550px] h-[550px] pointer-events-none z-0 bg-sky-500/15 rounded-full blur-[140px]" 
+        className="fixed -top-10 -left-20 w-[550px] h-[550px] pointer-events-none z-0 bg-sky-500/15 rounded-full blur-[140px] animate-float-slow" 
         aria-hidden="true" 
       />
       <div 
-        className="fixed top-20 -right-20 w-[550px] h-[550px] pointer-events-none z-0 bg-indigo-500/15 rounded-full blur-[150px]" 
+        className="fixed top-20 -right-20 w-[550px] h-[550px] pointer-events-none z-0 bg-indigo-500/15 rounded-full blur-[150px] animate-float-reverse" 
         aria-hidden="true" 
       />
       <div 
-        className="fixed top-[45%] -left-32 w-[500px] h-[500px] pointer-events-none z-0 bg-purple-500/10 rounded-full blur-[140px]" 
+        className="fixed top-[45%] -left-32 w-[500px] h-[500px] pointer-events-none z-0 bg-purple-500/10 rounded-full blur-[140px] animate-pulse-subtle" 
         aria-hidden="true" 
       />
       <div 
-        className="fixed bottom-0 inset-x-0 h-[400px] pointer-events-none z-0 bg-[radial-gradient(ellipse_at_bottom,rgba(14,165,233,0.1),transparent_70%)]" 
+        className="fixed bottom-0 inset-x-0 h-[400px] pointer-events-none z-0 bg-[radial-gradient(ellipse_at_bottom,rgba(14,165,233,0.1),transparent_70%)] animate-pulse-subtle" 
         aria-hidden="true" 
       />
 
