@@ -37,7 +37,7 @@ export default function Experience() {
                 <div>
                   <h3 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
                     <span>{os.project}</span>
-                    <span className="text-xs font-mono font-normal text-zinc-400">— {os.role}</span>
+                    <span className="text-xs font-mono font-normal text-zinc-400">/ {os.role}</span>
                   </h3>
                 </div>
                 <a
@@ -102,7 +102,7 @@ export default function Experience() {
                 <div>
                   <h3 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
                     <span>{exp.company}</span>
-                    <span className="text-xs font-mono font-normal text-zinc-400">— {exp.role}</span>
+                    <span className="text-xs font-mono font-normal text-zinc-400">/ {exp.role}</span>
                   </h3>
                 </div>
                 <span className="px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-300 font-mono text-[10px] font-semibold border border-sky-500/30">

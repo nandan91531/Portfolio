@@ -84,7 +84,7 @@ export default function About() {
                 Applied AI That Solves Developer Problems
               </h3>
               <p>
-                Rather than treating AI as a black box, I build solutions that solve concrete engineering workflows—like <span className="text-cyan-300 font-medium">Regression Guard</span>, which autonomously synthesizes tests from Git diffs using local Ollama LLMs with masked pytest traces to prevent answer leakage, or <span className="text-violet-300 font-medium">Lectura AI</span>, turning multi-hour lectures into structured, searchable RAG knowledge hubs.
+                Rather than treating AI as a black box, I build solutions that solve concrete engineering workflows, such as <span className="text-cyan-300 font-medium">Regression Guard</span>, which autonomously synthesizes tests from Git diffs using local Ollama LLMs with masked pytest traces to prevent answer leakage, or <span className="text-violet-300 font-medium">Lectura AI</span>, turning multi-hour lectures into structured, searchable RAG knowledge hubs.
               </p>
             </div>
           </div>

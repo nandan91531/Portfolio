@@ -32,7 +32,7 @@ export default function Projects() {
                 <h3 className="text-lg sm:text-xl font-bold text-white">
                   {proj.title}
                 </h3>
-                <span className="text-zinc-600 text-sm hidden sm:inline">—</span>
+                <span className="text-zinc-600 text-sm hidden sm:inline">/</span>
                 <span className="text-sky-400/90 font-mono text-xs sm:text-sm">{proj.subtitle}</span>
                 {proj.liveDemo && (
                   <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 text-[10px] font-mono border border-emerald-500/30 flex items-center gap-1">

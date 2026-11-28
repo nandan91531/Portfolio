@@ -116,7 +116,7 @@ export default function ResumeModal({ isOpen, onClose }) {
               {projects.map((proj, idx) => (
                 <div key={idx}>
                   <div className="flex justify-between font-semibold text-zinc-100">
-                    <span>{proj.title} – {proj.subtitle}</span>
+                    <span>{proj.title} / {proj.subtitle}</span>
                     <span className="font-mono text-zinc-400 text-xs">{proj.period}</span>
                   </div>
                   <div className="text-[11px] font-mono italic text-zinc-400 mb-1">
@@ -144,7 +144,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                     <div className="flex justify-between font-semibold text-zinc-100">
                       <span className="flex items-center gap-1.5">
                         <GitPullRequest className="w-3.5 h-3.5 text-indigo-400" />
-                        {os.project} – {os.role}
+                        {os.project} / {os.role}
                       </span>
                       <a href={os.prUrl} target="_blank" rel="noreferrer" className="text-sky-400 text-xs font-mono hover:underline inline-flex items-center gap-0.5">
                         <span>{os.badge}</span>

@@ -32,11 +32,13 @@ export default function Header({ onOpenResume }) {
           </div>
 
           {/* Name & Headline */}
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-3">
+          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-2">
             {personal.name}
           </h1>
-          <p className="text-xl sm:text-2xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-zinc-100 via-zinc-200 to-zinc-400 mb-4">
-            {personal.title} <span className="text-zinc-600">—</span> {personal.subtitle}
+          <p className="text-lg sm:text-xl font-semibold text-zinc-300 mb-4 flex flex-wrap items-center gap-2">
+            <span className="text-sky-400 font-bold">{personal.title}</span>
+            <span className="text-zinc-600">/</span>
+            <span className="text-zinc-400">{personal.subtitle}</span>
           </p>
 
           <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-zinc-400 mb-6">
@@ -51,7 +53,29 @@ export default function Header({ onOpenResume }) {
             </span>
           </div>
 
-          <p className="text-zinc-300 text-sm sm:text-base leading-relaxed mb-8 max-w-xl">
+          {/* Python OOP Class Representation */}
+          <div className="w-full max-w-xl mb-6 rounded-xl bg-zinc-950/90 border border-zinc-800/90 p-4 font-mono text-xs shadow-xl backdrop-blur-md">
+            <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-zinc-800/80 text-[11px] text-zinc-500">
+              <div className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                <span className="ml-2 text-zinc-400">nandan_engineer.py</span>
+              </div>
+              <span className="text-zinc-600">Python 3.12</span>
+            </div>
+            <div className="space-y-1 text-zinc-300 leading-relaxed text-[11px] sm:text-xs">
+              <div><span className="text-purple-400">class</span> <span className="text-sky-300 font-bold">AIEngineer</span>:</div>
+              <div className="pl-4"><span className="text-purple-400">def</span> <span className="text-blue-300">__init__</span>(<span className="text-zinc-400">self</span>):</div>
+              <div className="pl-8"><span className="text-zinc-400">self</span>.core = [<span className="text-emerald-300">"Python"</span>, <span className="text-emerald-300">"FastAPI"</span>, <span className="text-emerald-300">"LangGraph"</span>, <span className="text-emerald-300">"ChromaDB"</span>]</div>
+              <div className="pl-8"><span className="text-zinc-400">self</span>.open_source = <span className="text-emerald-300">"deepset-ai/haystack (Merged PR #13755)"</span></div>
+              <div className="pl-4 mt-1"><span className="text-purple-400">def</span> <span className="text-blue-300">engineering_invariants</span>(<span className="text-zinc-400">self</span>):</div>
+              <div className="pl-8 text-zinc-500 italic"># Zero state mutations, reproducible RAG, testable backends</div>
+              <div className="pl-8"><span className="text-purple-400">return</span> <span className="text-sky-300 font-semibold">ReliableSystem</span>(verify_dsa=<span className="text-amber-300">True</span>)</div>
+            </div>
+          </div>
+
+          <p className="text-zinc-300 text-sm leading-relaxed mb-8 max-w-xl">
             {personal.summary}
           </p>
 

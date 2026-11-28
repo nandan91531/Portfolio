@@ -12,9 +12,9 @@ export const personal = {
   web3formsKey: "94596bdf-9d21-4f2f-ac13-86b8d0876bf4",
   college: "Bangalore Institute of Technology",
   degree: "Bachelor of Engineering in Electronics & Communication Engineering",
-  period: "2023 – Present",
+  period: "2023 - Present",
   cgpa: "8.25 / 10",
-  summary: "AI Engineer focused on building Python-based RAG applications, agentic AI systems, and scalable backend solutions. Hands-on experience with LangGraph, MCP, FastAPI, vector databases, LLM evaluation, guardrails, and human-in-the-loop workflows. Demonstrated engineering skills through end-to-end AI projects and a merged open-source contribution to Haystack, backed by strong foundations in DSA, OOP, DBMS, and SQL."
+  summary: "I write Python with strict object-oriented design: clean abstraction layers, immutable data models, and backends that do not fail silently in production. From patching document mutation bugs in deepset Haystack to building multi-agent LangGraph workflows and RAG pipelines with ChromaDB and Whisper, I treat AI systems as modular, testable software."
 };
 
 export const stats = [
@@ -28,7 +28,7 @@ export const experience = [
     company: "Bluestock Fintech",
     badge: "Offer Letter",
     role: "Data Analyst Intern",
-    period: "Nov 2026 – Jan 2027",
+    period: "Nov 2026 - Jan 2027",
     location: "Bengaluru, Karnataka",
     points: [
       "Analyze financial and stock market datasets to identify trends, patterns, and actionable business insights.",
@@ -102,7 +102,7 @@ export const projects = [
   {
     title: "Credit Risk Assessment & Prediction System",
     subtitle: "ML-Based Loan Default Risk Classifier",
-    period: "2025 – 2026",
+    period: "2025 - 2026",
     tech: ["Python", "Pandas", "NumPy", "Scikit-learn", "XGBoost", "FastAPI", "SHAP"],
     description: "Machine learning system predicting loan default probability using borrower financial records and interpretability algorithms.",
     points: [
@@ -147,22 +147,22 @@ export const education = [
     institution: "Bangalore Institute of Technology",
     location: "Bengaluru, Karnataka",
     degree: "Bachelor of Engineering in Electronics & Communication Engineering",
-    period: "2023 – Present",
+    period: "2023 - Present",
     score: "CGPA: 8.25 / 10",
     logo: "/bit-logo.png"
   },
   {
     institution: "Kendriya Vidyalaya",
-    location: "Hinoo, Ranchi, Jharkhand – 834002",
-    degree: "Senior Secondary (Class XII – CBSE)",
+    location: "Hinoo, Ranchi, Jharkhand (834002)",
+    degree: "Senior Secondary (Class XII, CBSE)",
     period: "Completed",
     score: "87.2%",
     logo: "/kvs-logo.svg"
   },
   {
     institution: "Kendriya Vidyalaya",
-    location: "Hinoo, Ranchi, Jharkhand – 834002",
-    degree: "Secondary School (Class X – CBSE)",
+    location: "Hinoo, Ranchi, Jharkhand (834002)",
+    degree: "Secondary School (Class X, CBSE)",
     period: "Completed",
     score: "83.4%",
     logo: "/kvs-logo.svg"
