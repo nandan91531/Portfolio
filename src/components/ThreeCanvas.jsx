@@ -8,37 +8,48 @@ export default function ThreeCanvas() {
     const currentMount = mountRef.current;
     if (!currentMount) return;
 
-    // 1. Scene, Camera, High-Performance WebGL Renderer
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(
-      55,
-      window.innerWidth / window.innerHeight,
-      0.1,
-      1000
-    );
-    camera.position.z = 45;
+    let renderer, scene, camera, animationFrameId;
+    let isRunning = true;
 
-    const renderer = new THREE.WebGLRenderer({
-      alpha: true,
-      antialias: true,
-      powerPreference: 'high-performance',
-    });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    currentMount.appendChild(renderer.domElement);
+    try {
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(
+        55,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        1000
+      );
+      camera.position.z = 45;
 
-    // 2. High-Tech Neural Network Constellation Settings
-    const particleCount = 110;
-    const boxSize = 75;
+      renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: true,
+        powerPreference: 'high-performance',
+      });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      // Clean existing children before append
+      while (currentMount.firstChild) {
+        currentMount.removeChild(currentMount.firstChild);
+      }
+      currentMount.appendChild(renderer.domElement);
+    } catch (e) {
+      console.warn('Three.js initialization failed:', e);
+      return;
+    }
+
+    // High-Tech Neural Network Constellation Settings
+    const particleCount = 90;
+    const boxSize = 70;
     const maxDistance = 14;
-    const maxLines = 500;
-    const photonCount = 28;
+    const maxLines = 400;
+    const photonCount = 20;
 
     const particlesData = [];
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
 
-    // Futuristic AI Palette
     const palette = [
       new THREE.Color(0x38bdf8), // Sky Cyan
       new THREE.Color(0x818cf8), // Electric Indigo
@@ -65,14 +76,14 @@ export default function ThreeCanvas() {
         x,
         y,
         z,
-        vx: (Math.random() - 0.5) * 0.045,
-        vy: (Math.random() - 0.5) * 0.045,
-        vz: (Math.random() - 0.5) * 0.035,
+        vx: (Math.random() - 0.5) * 0.04,
+        vy: (Math.random() - 0.5) * 0.04,
+        vz: (Math.random() - 0.5) * 0.03,
         color: col,
       });
     }
 
-    // Circular Glowing Texture Generator
+    // Glow Texture
     const createGlowTexture = (innerColor, outerColor) => {
       const canvas = document.createElement('canvas');
       canvas.width = 64;
@@ -90,7 +101,7 @@ export default function ThreeCanvas() {
     const nodeTexture = createGlowTexture('rgba(255, 255, 255, 1)', 'rgba(56, 189, 248, 0.7)');
     const photonTexture = createGlowTexture('rgba(255, 255, 255, 1)', 'rgba(52, 211, 153, 0.9)');
 
-    // 3. Node Points Object
+    // Node Points
     const particleGeometry = new THREE.BufferGeometry();
     particleGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3).setUsage(THREE.DynamicDrawUsage));
     particleGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
@@ -108,7 +119,7 @@ export default function ThreeCanvas() {
     const pointCloud = new THREE.Points(particleGeometry, particleMaterial);
     scene.add(pointCloud);
 
-    // 4. Connecting Synapse Lines
+    // Connecting Lines
     const linePositions = new Float32Array(maxLines * 6);
     const lineColors = new Float32Array(maxLines * 6);
 
@@ -126,7 +137,7 @@ export default function ThreeCanvas() {
     const lineSegments = new THREE.LineSegments(linesGeometry, linesMaterial);
     scene.add(lineSegments);
 
-    // 5. Data Photon Energy Packets (Pulses shooting along lines)
+    // Photons
     const photonPositions = new Float32Array(photonCount * 3);
     const photonColors = new Float32Array(photonCount * 3);
     const photonsData = [];
@@ -166,8 +177,8 @@ export default function ThreeCanvas() {
     const photonCloud = new THREE.Points(photonGeometry, photonMaterial);
     scene.add(photonCloud);
 
-    // 6. Ambient Cosmic Star Dust (Deep background depth)
-    const starCount = 350;
+    // Background Stars
+    const starCount = 300;
     const starPositions = new Float32Array(starCount * 3);
     const starColors = new Float32Array(starCount * 3);
     for (let i = 0; i < starCount; i++) {
@@ -195,7 +206,7 @@ export default function ThreeCanvas() {
     const starField = new THREE.Points(starGeometry, starMaterial);
     scene.add(starField);
 
-    // Mouse Tracking for Parallax
+    // Mouse Tracking
     let mouseX = 0;
     let mouseY = 0;
     let targetX = 0;
@@ -208,7 +219,6 @@ export default function ThreeCanvas() {
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
 
-    // Resize Handler
     const handleResize = () => {
       if (!renderer || !camera) return;
       camera.aspect = window.innerWidth / window.innerHeight;
@@ -218,126 +228,129 @@ export default function ThreeCanvas() {
 
     window.addEventListener('resize', handleResize);
 
-    // Animation Loop
-    let animationFrameId;
     let clock = new THREE.Clock();
 
     const animate = () => {
+      if (!isRunning) return;
       animationFrameId = requestAnimationFrame(animate);
-      const delta = Math.min(clock.getDelta(), 0.1);
-      const elapsed = clock.getElapsedTime();
 
-      // Smooth camera parallax
-      targetX = mouseX * 4;
-      targetY = mouseY * 4;
-      camera.position.x += (targetX - camera.position.x) * 0.04;
-      camera.position.y += (-targetY - camera.position.y) * 0.04;
-      camera.lookAt(0, 0, 0);
+      try {
+        const delta = Math.min(clock.getDelta(), 0.1);
+        const elapsed = clock.getElapsedTime();
 
-      // Subtle celestial rotation
-      scene.rotation.y = elapsed * 0.02;
-      starField.rotation.y = -elapsed * 0.008;
+        targetX = mouseX * 4;
+        targetY = mouseY * 4;
+        camera.position.x += (targetX - camera.position.x) * 0.04;
+        camera.position.y += (-targetY - camera.position.y) * 0.04;
+        camera.lookAt(0, 0, 0);
 
-      // Update particle positions
-      const halfBox = boxSize / 2;
-      for (let i = 0; i < particleCount; i++) {
-        const p = particlesData[i];
-        p.x += p.vx * (delta * 60);
-        p.y += p.vy * (delta * 60);
-        p.z += p.vz * (delta * 60);
+        scene.rotation.y = elapsed * 0.02;
+        starField.rotation.y = -elapsed * 0.008;
 
-        if (p.x < -halfBox || p.x > halfBox) p.vx *= -1;
-        if (p.y < -halfBox * 0.85 || p.y > halfBox * 0.85) p.vy *= -1;
-        if (p.z < -20 || p.z > 20) p.vz *= -1;
+        const halfBox = boxSize / 2;
+        for (let i = 0; i < particleCount; i++) {
+          const p = particlesData[i];
+          p.x += p.vx * (delta * 60);
+          p.y += p.vy * (delta * 60);
+          p.z += p.vz * (delta * 60);
 
-        positions[i * 3] = p.x;
-        positions[i * 3 + 1] = p.y;
-        positions[i * 3 + 2] = p.z;
-      }
-      particleGeometry.attributes.position.needsUpdate = true;
+          if (p.x < -halfBox || p.x > halfBox) p.vx *= -1;
+          if (p.y < -halfBox * 0.85 || p.y > halfBox * 0.85) p.vy *= -1;
+          if (p.z < -20 || p.z > 20) p.vz *= -1;
 
-      // Dynamic Constellation Connections
-      let vertexIdx = 0;
-      const connectedPairs = [];
-      const maxDistanceSq = maxDistance * maxDistance;
+          positions[i * 3] = p.x;
+          positions[i * 3 + 1] = p.y;
+          positions[i * 3 + 2] = p.z;
+        }
+        particleGeometry.attributes.position.needsUpdate = true;
 
-      for (let i = 0; i < particleCount; i++) {
-        const p1 = particlesData[i];
-        for (let j = i + 1; j < particleCount; j++) {
-          const p2 = particlesData[j];
-          const dx = p1.x - p2.x;
-          const dy = p1.y - p2.y;
-          const dz = p1.z - p2.z;
-          const distSq = dx * dx + dy * dy + dz * dz;
+        let vertexIdx = 0;
+        const connectedPairs = [];
+        const maxDistanceSq = maxDistance * maxDistance;
 
-          if (distSq < maxDistanceSq && vertexIdx < maxLines * 6 - 6) {
-            const ratio = 1 - Math.sqrt(distSq) / maxDistance;
-            const alpha = ratio * 0.65; // High-visibility glowing line
+        for (let i = 0; i < particleCount; i++) {
+          const p1 = particlesData[i];
+          for (let j = i + 1; j < particleCount; j++) {
+            const p2 = particlesData[j];
+            const dx = p1.x - p2.x;
+            const dy = p1.y - p2.y;
+            const dz = p1.z - p2.z;
+            const distSq = dx * dx + dy * dy + dz * dz;
 
-            // Vertex 1
-            linePositions[vertexIdx] = p1.x;
-            linePositions[vertexIdx + 1] = p1.y;
-            linePositions[vertexIdx + 2] = p1.z;
-            lineColors[vertexIdx] = p1.color.r * alpha;
-            lineColors[vertexIdx + 1] = p1.color.g * alpha;
-            lineColors[vertexIdx + 2] = p1.color.b * alpha;
-            vertexIdx += 3;
+            if (distSq < maxDistanceSq && vertexIdx < maxLines * 6 - 6) {
+              const ratio = 1 - Math.sqrt(distSq) / maxDistance;
+              const alpha = ratio * 0.65;
 
-            // Vertex 2
-            linePositions[vertexIdx] = p2.x;
-            linePositions[vertexIdx + 1] = p2.y;
-            linePositions[vertexIdx + 2] = p2.z;
-            lineColors[vertexIdx] = p2.color.r * alpha;
-            lineColors[vertexIdx + 1] = p2.color.g * alpha;
-            lineColors[vertexIdx + 2] = p2.color.b * alpha;
-            vertexIdx += 3;
+              linePositions[vertexIdx] = p1.x;
+              linePositions[vertexIdx + 1] = p1.y;
+              linePositions[vertexIdx + 2] = p1.z;
+              lineColors[vertexIdx] = p1.color.r * alpha;
+              lineColors[vertexIdx + 1] = p1.color.g * alpha;
+              lineColors[vertexIdx + 2] = p1.color.b * alpha;
+              vertexIdx += 3;
 
-            connectedPairs.push({ i, j });
+              linePositions[vertexIdx] = p2.x;
+              linePositions[vertexIdx + 1] = p2.y;
+              linePositions[vertexIdx + 2] = p2.z;
+              lineColors[vertexIdx] = p2.color.r * alpha;
+              lineColors[vertexIdx + 1] = p2.color.g * alpha;
+              lineColors[vertexIdx + 2] = p2.color.b * alpha;
+              vertexIdx += 3;
+
+              connectedPairs.push({ i, j });
+            }
           }
         }
-      }
 
-      linesGeometry.setDrawRange(0, vertexIdx / 3);
-      linesGeometry.attributes.position.needsUpdate = true;
-      linesGeometry.attributes.color.needsUpdate = true;
+        linesGeometry.setDrawRange(0, vertexIdx / 3);
+        linesGeometry.attributes.position.needsUpdate = true;
+        linesGeometry.attributes.color.needsUpdate = true;
 
-      // Update Data Photon Pulses along active connections
-      if (connectedPairs.length > 0) {
-        for (let k = 0; k < photonCount; k++) {
-          const photon = photonsData[k];
-          photon.progress += photon.speed * (delta * 60);
+        if (connectedPairs.length > 0) {
+          for (let k = 0; k < photonCount; k++) {
+            const photon = photonsData[k];
+            photon.progress += photon.speed * (delta * 60);
 
-          if (photon.progress >= 1 || !photon.active) {
-            const randomPair = connectedPairs[Math.floor(Math.random() * connectedPairs.length)];
-            photon.p1Idx = randomPair.i;
-            photon.p2Idx = randomPair.j;
-            photon.progress = 0;
-            photon.active = true;
+            if (photon.progress >= 1 || !photon.active) {
+              const randomPair = connectedPairs[Math.floor(Math.random() * connectedPairs.length)];
+              if (randomPair) {
+                photon.p1Idx = randomPair.i;
+                photon.p2Idx = randomPair.j;
+                photon.progress = 0;
+                photon.active = true;
+              }
+            }
+
+            const p1 = particlesData[photon.p1Idx];
+            const p2 = particlesData[photon.p2Idx];
+            if (p1 && p2) {
+              const t = photon.progress;
+              photonPositions[k * 3] = p1.x + (p2.x - p1.x) * t;
+              photonPositions[k * 3 + 1] = p1.y + (p2.y - p1.y) * t;
+              photonPositions[k * 3 + 2] = p1.z + (p2.z - p1.z) * t;
+            }
           }
-
-          const p1 = particlesData[photon.p1Idx];
-          const p2 = particlesData[photon.p2Idx];
-          const t = photon.progress;
-
-          photonPositions[k * 3] = p1.x + (p2.x - p1.x) * t;
-          photonPositions[k * 3 + 1] = p1.y + (p2.y - p1.y) * t;
-          photonPositions[k * 3 + 2] = p1.z + (p2.z - p1.z) * t;
+          photonGeometry.attributes.position.needsUpdate = true;
         }
-        photonGeometry.attributes.position.needsUpdate = true;
-      }
 
-      renderer.render(scene, camera);
+        renderer.render(scene, camera);
+      } catch (err) {
+        // frame render error caught
+      }
     };
 
     animate();
 
     return () => {
+      isRunning = false;
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('resize', handleResize);
       cancelAnimationFrame(animationFrameId);
 
-      if (currentMount && renderer.domElement) {
-        currentMount.removeChild(renderer.domElement);
+      if (currentMount && renderer && renderer.domElement) {
+        if (currentMount.contains(renderer.domElement)) {
+          currentMount.removeChild(renderer.domElement);
+        }
       }
 
       particleGeometry.dispose();
@@ -350,7 +363,7 @@ export default function ThreeCanvas() {
       photonMaterial.dispose();
       starGeometry.dispose();
       starMaterial.dispose();
-      renderer.dispose();
+      if (renderer) renderer.dispose();
     };
   }, []);
 
