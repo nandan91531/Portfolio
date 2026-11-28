@@ -1,5 +1,5 @@
 import React from 'react';
-import { Briefcase, GitPullRequest, ArrowUpRight, CheckCircle2, ShieldCheck, Terminal, Award } from 'lucide-react';
+import { Briefcase, GitPullRequest, ArrowUpRight, CheckCircle2, ShieldCheck, Terminal, Award, GitCommit } from 'lucide-react';
 import { experience, openSource } from '../data/portfolioData';
 import TiltCard from './TiltCard';
 
@@ -56,6 +56,28 @@ export default function Experience() {
             <p className="text-xs sm:text-sm text-zinc-300 mb-4 font-medium leading-relaxed">
               {os.summary}
             </p>
+
+            {/* Code Diff Preview */}
+            <div className="mb-4 rounded-xl bg-zinc-950/90 border border-zinc-800/80 p-3.5 font-mono text-xs overflow-x-auto text-zinc-300">
+              <div className="flex items-center justify-between pb-2 mb-2 border-b border-zinc-800/60 text-[11px] text-zinc-500">
+                <span className="flex items-center gap-1.5 text-zinc-400">
+                  <GitCommit className="w-3 h-3 text-indigo-400" />
+                  haystack/document_stores/in_memory/document_store.py
+                </span>
+                <span className="text-emerald-400 font-semibold">+421 passed, 8 skipped</span>
+              </div>
+              <div className="space-y-0.5 text-[11px] leading-relaxed">
+                <div className="text-red-400/90 bg-red-950/20 px-2 py-0.5 rounded font-mono">
+                  - doc.meta.update(meta)  # Bug: unintended shared mutation
+                </div>
+                <div className="text-emerald-400 bg-emerald-950/25 px-2 py-0.5 rounded font-mono font-semibold">
+                  + updated_doc = dataclasses.replace(doc, meta={'{'}**doc.meta, **meta{'}'})
+                </div>
+                <div className="text-emerald-400 bg-emerald-950/25 px-2 py-0.5 rounded font-mono font-semibold">
+                  + self._storage[doc_id] = updated_doc  # Enforces document isolation
+                </div>
+              </div>
+            </div>
 
             <ul className="space-y-2 text-xs sm:text-sm text-zinc-300 list-disc pl-4 leading-relaxed">
               {os.points.map((pt, pIdx) => (

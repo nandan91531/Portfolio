@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { Github, Linkedin, Mail, ArrowUpRight, Copy, Check, FileText, MapPin, Sparkles, Code2, Bot, Layers, Download } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowUpRight, Copy, Check, FileText, MapPin, Sparkles, Code2, Bot, Layers, Download, Terminal, CheckCircle2, Cpu } from 'lucide-react';
 import { personal, stats } from '../data/portfolioData';
 import nandanPhoto from '../assets/nandan.jpg';
 import TiltCard from './TiltCard';
 
 export default function Header({ onOpenResume }) {
   const [copied, setCopied] = useState(false);
+  const [activeTab, setActiveTab] = useState('engineer.py');
 
   const copyEmail = () => {
     navigator.clipboard.writeText(personal.email);
@@ -14,16 +15,16 @@ export default function Header({ onOpenResume }) {
   };
 
   return (
-    <header className="pt-20 pb-16 border-b border-zinc-800/80 relative">
+    <header className="pt-24 pb-14 border-b border-zinc-800/80 relative">
       
-      {/* Top Flex Container: Pitch on left, 3D Photo on right */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-12">
+      {/* Top Hero Grid: Bio on left, 3D photo on right */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-10">
         
-        {/* Left Column: Personal Brand & Intro */}
+        {/* Left Column: Personal Brand */}
         <div className="lg:col-span-7 flex flex-col items-start text-left">
           
           {/* Status Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900/90 border border-zinc-700/80 text-zinc-300 text-xs font-mono mb-6 backdrop-blur-md shadow-sm">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900/90 border border-zinc-700/80 text-zinc-300 text-xs font-mono mb-5 backdrop-blur-md shadow-sm">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -35,13 +36,13 @@ export default function Header({ onOpenResume }) {
           <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight font-display text-white mb-2">
             {personal.name}
           </h1>
-          <p className="text-lg sm:text-xl font-semibold text-zinc-300 mb-4 flex flex-wrap items-center gap-2">
-            <span className="text-sky-400 font-bold">{personal.title}</span>
+          <p className="text-base sm:text-lg font-medium text-zinc-300 mb-4 flex flex-wrap items-center gap-2">
+            <span className="text-sky-400 font-semibold">{personal.title}</span>
             <span className="text-zinc-600">/</span>
             <span className="text-zinc-400">{personal.subtitle}</span>
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-zinc-400 mb-6">
+          <div className="flex flex-wrap items-center gap-3.5 text-xs font-mono text-zinc-400 mb-6">
             <span className="flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-zinc-500" />
               {personal.location}
@@ -53,34 +54,12 @@ export default function Header({ onOpenResume }) {
             </span>
           </div>
 
-          {/* Python OOP Class Representation */}
-          <div className="w-full max-w-xl mb-6 rounded-xl bg-zinc-950/90 border border-zinc-800/90 p-4 font-mono text-xs shadow-xl backdrop-blur-md">
-            <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-zinc-800/80 text-[11px] text-zinc-500">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
-                <span className="ml-2 text-zinc-400">nandan_engineer.py</span>
-              </div>
-              <span className="text-zinc-600">Python 3.12</span>
-            </div>
-            <div className="space-y-1 text-zinc-300 leading-relaxed text-[11px] sm:text-xs">
-              <div><span className="text-purple-400">class</span> <span className="text-sky-300 font-bold">AIEngineer</span>:</div>
-              <div className="pl-4"><span className="text-purple-400">def</span> <span className="text-blue-300">__init__</span>(<span className="text-zinc-400">self</span>):</div>
-              <div className="pl-8"><span className="text-zinc-400">self</span>.core = [<span className="text-emerald-300">"Python"</span>, <span className="text-emerald-300">"FastAPI"</span>, <span className="text-emerald-300">"LangGraph"</span>, <span className="text-emerald-300">"ChromaDB"</span>]</div>
-              <div className="pl-8"><span className="text-zinc-400">self</span>.open_source = <span className="text-emerald-300">"deepset-ai/haystack (Merged PR #13755)"</span></div>
-              <div className="pl-4 mt-1"><span className="text-purple-400">def</span> <span className="text-blue-300">engineering_invariants</span>(<span className="text-zinc-400">self</span>):</div>
-              <div className="pl-8 text-zinc-500 italic"># Zero state mutations, reproducible RAG, testable backends</div>
-              <div className="pl-8"><span className="text-purple-400">return</span> <span className="text-sky-300 font-semibold">ReliableSystem</span>(verify_dsa=<span className="text-amber-300">True</span>)</div>
-            </div>
-          </div>
-
-          <p className="text-zinc-300 text-sm leading-relaxed mb-8 max-w-xl">
+          <p className="text-zinc-300 text-sm leading-relaxed mb-6 max-w-xl">
             {personal.summary}
           </p>
 
           {/* Action Buttons */}
-          <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+          <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
             <a
               href="/Nandan_Sharma_Resume.pdf"
               download="Nandan_Sharma_Resume.pdf"
@@ -116,7 +95,7 @@ export default function Header({ onOpenResume }) {
               )}
             </button>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               <a
                 href={personal.github}
                 target="_blank"
@@ -157,7 +136,7 @@ export default function Header({ onOpenResume }) {
               <div className="relative w-56 h-56 sm:w-64 sm:h-64 rounded-full p-1 bg-gradient-to-tr from-zinc-700 via-zinc-500 to-zinc-800 shadow-2xl overflow-hidden group">
                 <img
                   src={nandanPhoto}
-                  alt="Nandan Sharma"
+                  alt="Nandan Kumar Sharma"
                   className="w-full h-full object-cover rounded-full filter contrast-[1.03] group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
@@ -180,8 +159,113 @@ export default function Header({ onOpenResume }) {
 
       </div>
 
+      {/* Interactive Python Code Studio (Tabbed Window) */}
+      <div className="w-full rounded-2xl bg-zinc-950/90 border border-zinc-800/90 overflow-hidden shadow-2xl backdrop-blur-md mb-8">
+        
+        {/* Studio Window Bar */}
+        <div className="flex items-center justify-between px-4 py-2.5 bg-zinc-900/60 border-b border-zinc-800/80">
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+              <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+            </div>
+            
+            {/* Tabs */}
+            <div className="flex items-center gap-1 font-mono text-xs">
+              <button
+                onClick={() => setActiveTab('engineer.py')}
+                className={`px-3 py-1 rounded-md transition-colors ${
+                  activeTab === 'engineer.py'
+                    ? 'bg-zinc-800 text-sky-400 font-semibold'
+                    : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50'
+                }`}
+              >
+                engineer.py
+              </button>
+              <button
+                onClick={() => setActiveTab('haystack_patch.py')}
+                className={`px-3 py-1 rounded-md transition-colors flex items-center gap-1 ${
+                  activeTab === 'haystack_patch.py'
+                    ? 'bg-zinc-800 text-indigo-400 font-semibold'
+                    : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50'
+                }`}
+              >
+                <span>haystack_patch.py</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              </button>
+              <button
+                onClick={() => setActiveTab('agents.py')}
+                className={`px-3 py-1 rounded-md transition-colors ${
+                  activeTab === 'agents.py'
+                    ? 'bg-zinc-800 text-emerald-400 font-semibold'
+                    : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50'
+                }`}
+              >
+                agents.py
+              </button>
+            </div>
+          </div>
+
+          <span className="text-[11px] font-mono text-zinc-500 hidden sm:inline">
+            Python 3.12 / Typed OOP
+          </span>
+        </div>
+
+        {/* Code Body */}
+        <div className="p-4 sm:p-5 font-mono text-xs leading-relaxed overflow-x-auto text-zinc-300">
+          {activeTab === 'engineer.py' && (
+            <div className="space-y-1">
+              <div><span className="text-purple-400">from</span> <span className="text-zinc-200">dataclasses</span> <span className="text-purple-400">import</span> <span className="text-zinc-200">dataclass, field</span></div>
+              <div><span className="text-purple-400">from</span> <span className="text-zinc-200">typing</span> <span className="text-purple-400">import</span> <span className="text-zinc-200">List</span></div>
+              <div className="h-1"></div>
+              <div><span className="text-purple-400">class</span> <span className="text-sky-300 font-bold">AIEngineer</span>:</div>
+              <div className="pl-4"><span className="text-zinc-500">"""Architecting robust RAG pipelines and supervisor multi-agent graphs."""</span></div>
+              <div className="pl-4"><span className="text-purple-400">def</span> <span className="text-blue-300">__init__</span>(<span className="text-zinc-400">self</span>):</div>
+              <div className="pl-8"><span className="text-zinc-400">self</span>.name = <span className="text-emerald-300">"Nandan Kumar Sharma"</span></div>
+              <div className="pl-8"><span className="text-zinc-400">self</span>.core_stack = [<span className="text-emerald-300">"Python"</span>, <span className="text-emerald-300">"FastAPI"</span>, <span className="text-emerald-300">"LangGraph"</span>, <span className="text-emerald-300">"ChromaDB"</span>, <span className="text-emerald-300">"Docker"</span>]</div>
+              <div className="pl-8"><span className="text-zinc-400">self</span>.open_source = <span className="text-emerald-300">"deepset-ai/haystack (Merged PR #13755)"</span></div>
+              <div className="pl-8"><span className="text-zinc-400">self</span>.problem_solving = <span className="text-amber-300">"250+ DSA Solved (LeetCode & takeUforward)"</span></div>
+              <div className="pl-4 mt-1"><span className="text-purple-400">def</span> <span className="text-blue-300">build_invariants</span>(<span className="text-zinc-400">self</span>):</div>
+              <div className="pl-8 text-zinc-500 italic"># Prevent unintended mutations, enforce evaluation metrics, deliver testable code</div>
+              <div className="pl-8"><span className="text-purple-400">return</span> {'{'}<span className="text-emerald-300">"reproducibility"</span>: <span className="text-amber-300">True</span>, <span className="text-emerald-300">"type_safety"</span>: <span className="text-amber-300">True</span>, <span className="text-emerald-300">"status"</span>: <span className="text-emerald-300">"Production Ready"</span>{'}'}</div>
+            </div>
+          )}
+
+          {activeTab === 'haystack_patch.py' && (
+            <div className="space-y-1">
+              <div className="text-zinc-500"># deepset-ai/haystack - PR #13755 (Merged into Core)</div>
+              <div><span className="text-purple-400">from</span> <span className="text-zinc-200">dataclasses</span> <span className="text-purple-400">import</span> <span className="text-zinc-200">replace</span></div>
+              <div><span className="text-purple-400">from</span> <span className="text-zinc-200">haystack.dataclasses</span> <span className="text-purple-400">import</span> <span className="text-zinc-200">Document</span></div>
+              <div className="h-1"></div>
+              <div><span className="text-purple-400">def</span> <span className="text-blue-300">update_by_filter</span>(<span className="text-zinc-400">self</span>, <span className="text-zinc-200">filters</span>, <span className="text-zinc-200">meta</span>):</div>
+              <div className="pl-4 text-red-400/90 line-through"># BUG: doc.meta.update(meta) caused shared memory mutations across stores</div>
+              <div className="pl-4 text-emerald-400 font-semibold">+ updated_doc = replace(doc, meta={'{'}**doc.meta, **meta{'}'})</div>
+              <div className="pl-4 text-emerald-400 font-semibold">+ self._storage[doc_id] = updated_doc  # Enforces pure immutable isolation</div>
+              <div className="pl-4 text-zinc-400"># Result: 421 unit tests passed, 0 document isolation leaks</div>
+            </div>
+          )}
+
+          {activeTab === 'agents.py' && (
+            <div className="space-y-1">
+              <div className="text-zinc-500"># TripMate AI: Multi-Agent Supervisor Graph with LangGraph & MCP</div>
+              <div><span className="text-purple-400">from</span> <span className="text-zinc-200">langgraph.graph</span> <span className="text-purple-400">import</span> <span className="text-zinc-200">StateGraph, END</span></div>
+              <div><span className="text-purple-400">from</span> <span className="text-zinc-200">tripmate.mcp</span> <span className="text-purple-400">import</span> <span className="text-zinc-200">TavilyHotels, AviationStack, OpenWeather</span></div>
+              <div className="h-1"></div>
+              <div>workflow = StateGraph(AgentState)</div>
+              <div>workflow.add_node(<span className="text-emerald-300">"supervisor"</span>, supervisor_agent)</div>
+              <div>workflow.add_node(<span className="text-emerald-300">"hotel_specialist"</span>, hotel_agent)</div>
+              <div>workflow.add_node(<span className="text-emerald-300">"flight_specialist"</span>, flight_agent)</div>
+              <div>workflow.add_conditional_edges(<span className="text-emerald-300">"supervisor"</span>, route_tools)</div>
+              <div className="text-zinc-500 italic"># Evaluated with LLM-as-a-Judge for correctness, coherence & latency</div>
+            </div>
+          )}
+        </div>
+
+      </div>
+
       {/* Quick Stats Grid with 3D depth cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-8 border-t border-zinc-800/80">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {stats.map((s, idx) => (
           <TiltCard
             key={idx}
