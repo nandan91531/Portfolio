@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import ThreeCanvas from './components/ThreeCanvas';
 import Navbar from './components/Navbar';
 import Header from './components/Header';
+import ScrollTextReveal from './components/ScrollTextReveal';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
@@ -73,6 +74,7 @@ export default function App() {
       {/* Main Foreground Container (Elevated at z-10) */}
       <main id="header" className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 pt-8">
         <Header onOpenResume={() => setIsResumeOpen(true)} />
+        <ScrollTextReveal />
         <Experience />
         <Projects />
         <Skills />

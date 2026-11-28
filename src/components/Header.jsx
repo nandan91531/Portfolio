@@ -9,6 +9,41 @@ export default function Header({ onOpenResume }) {
   const [copiedCode, setCopiedCode] = useState(false);
   const [activeTab, setActiveTab] = useState('engineer.py');
 
+  // Dynamic Typewriter Roles
+  const dynamicRoles = [
+    "AI Engineer & Python Developer",
+    "LangGraph Multi-Agent Architect",
+    "deepset Haystack Contributor (PR #13755)",
+    "Production RAG & Vector Search Builder",
+    "FastAPI & Distributed Systems Engineer",
+  ];
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [displayedText, setDisplayedText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const current = dynamicRoles[roleIndex];
+    let timeout;
+
+    if (!isDeleting && displayedText === current) {
+      timeout = setTimeout(() => setIsDeleting(true), 2000);
+    } else if (isDeleting && displayedText === '') {
+      setIsDeleting(false);
+      setRoleIndex((prev) => (prev + 1) % dynamicRoles.length);
+    } else {
+      const speed = isDeleting ? 30 : 55;
+      timeout = setTimeout(() => {
+        setDisplayedText(
+          isDeleting
+            ? current.substring(0, displayedText.length - 1)
+            : current.substring(0, displayedText.length + 1)
+        );
+      }, speed);
+    }
+
+    return () => clearTimeout(timeout);
+  }, [displayedText, isDeleting, roleIndex]);
+
   const copyEmail = () => {
     navigator.clipboard.writeText(personal.email);
     setCopied(true);
@@ -74,11 +109,16 @@ workflow.add_conditional_edges("supervisor", route_tools)`
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight font-display bg-gradient-to-r from-white via-slate-100 to-sky-400 bg-clip-text text-transparent mb-2">
             {personal.name}
           </h1>
-          <p className="text-base sm:text-lg font-medium text-slate-200 mb-4 flex flex-wrap items-center gap-2">
-            <span className="text-sky-400 font-semibold">{personal.title}</span>
-            <span className="text-slate-600">/</span>
-            <span className="text-slate-300">{personal.subtitle}</span>
-          </p>
+          {/* Dynamic Cycling Role / Headline with Blinking Cursor */}
+          <div className="h-9 mb-4 flex items-center">
+            <div className="inline-flex items-center gap-2 font-mono text-sm sm:text-base font-bold text-slate-200">
+              <span className="text-sky-400 font-extrabold">{'>'}</span>
+              <span className="bg-gradient-to-r from-sky-400 via-indigo-300 to-emerald-300 bg-clip-text text-transparent font-bold">
+                {displayedText}
+              </span>
+              <span className="w-2 h-4 bg-sky-400 animate-pulse inline-block" />
+            </div>
+          </div>
 
           <div className="flex flex-wrap items-center gap-3.5 text-xs font-mono text-slate-300 mb-6">
             <span className="flex items-center gap-1.5">
@@ -92,8 +132,9 @@ workflow.add_conditional_edges("supervisor", route_tools)`
             </span>
           </div>
 
+          {/* Highlighted Bio / Intro Statement */}
           <p className="text-slate-200 text-sm sm:text-base leading-relaxed mb-6 max-w-xl font-normal">
-            {personal.summary}
+            I write Python with strict <span className="text-sky-400 font-semibold underline decoration-sky-500/40 underline-offset-4">object-oriented design</span>: clean abstraction layers, immutable data models, and backends that do not fail silently in production. From patching document mutation bugs in <span className="text-indigo-400 font-semibold">deepset Haystack</span> to building <span className="text-emerald-400 font-semibold">multi-agent LangGraph workflows</span> and <span className="text-sky-400 font-semibold">RAG pipelines</span> with ChromaDB and Whisper, I treat AI systems as modular, testable software.
           </p>
 
           {/* Action Buttons */}
