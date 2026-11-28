@@ -141,7 +141,7 @@ export default function Header({ onOpenResume }) {
               {/* Floating 3D Badge 1: Top Right */}
               <div className="absolute -top-3 -right-3 px-3 py-1.5 rounded-full bg-zinc-950/90 border border-zinc-700/90 text-[11px] font-mono text-zinc-200 shadow-xl flex items-center gap-1.5 backdrop-blur-md">
                 <Bot className="w-3.5 h-3.5 text-sky-400" />
-                <span>RAG & LLMs</span>
+                <span>RAG & Agentic AI</span>
               </div>
 
               {/* Floating 3D Badge 2: Bottom Left */}

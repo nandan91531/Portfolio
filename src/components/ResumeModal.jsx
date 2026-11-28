@@ -1,6 +1,6 @@
 import React from 'react';
-import { X, Printer, Download } from 'lucide-react';
-import { personal, projects, skills, education, certifications, achievements, leadership } from '../data/portfolioData';
+import { X, Printer, Download, ExternalLink, GitPullRequest } from 'lucide-react';
+import { personal, experience, openSource, projects, skills, education, certifications, achievements, leadership } from '../data/portfolioData';
 
 export default function ResumeModal({ isOpen, onClose }) {
   if (!isOpen) return null;
@@ -43,11 +43,15 @@ export default function ResumeModal({ isOpen, onClose }) {
           {/* Header */}
           <div className="text-center pb-4 border-b border-zinc-800">
             <h1 className="text-2xl font-bold text-white tracking-tight">{personal.name}</h1>
+            <p className="text-xs font-semibold text-sky-400 mt-1 font-mono">
+              {personal.title} | {personal.subtitle}
+            </p>
             <p className="text-xs text-zinc-400 mt-1 font-mono">
               {personal.location} | {personal.phone} | {personal.email}
             </p>
             <p className="text-xs text-zinc-400 mt-0.5 font-mono">
-              linkedin.com/in/nandan-sharma-b4a472288 | github.com/nandan91531
+              <a href={personal.linkedin} target="_blank" rel="noreferrer" className="text-zinc-300 hover:underline">LinkedIn</a> |{' '}
+              <a href={personal.github} target="_blank" rel="noreferrer" className="text-zinc-300 hover:underline">GitHub</a>
             </p>
           </div>
 
@@ -66,7 +70,7 @@ export default function ResumeModal({ isOpen, onClose }) {
             <h2 className="text-xs font-bold uppercase tracking-wider text-white border-b border-zinc-800 pb-1 mb-2 font-mono">
               Technical Skills
             </h2>
-            <div className="space-y-1 text-xs text-zinc-300">
+            <div className="space-y-1.5 text-xs text-zinc-300">
               {Object.entries(skills).map(([cat, list], idx) => (
                 <div key={idx}>
                   <strong className="text-zinc-100">{cat}:</strong> {list.join(', ')}
@@ -74,6 +78,34 @@ export default function ResumeModal({ isOpen, onClose }) {
               ))}
             </div>
           </div>
+
+          {/* Experience */}
+          {experience && experience.length > 0 && (
+            <div>
+              <h2 className="text-xs font-bold uppercase tracking-wider text-white border-b border-zinc-800 pb-1 mb-2 font-mono">
+                Experience
+              </h2>
+              <div className="space-y-3">
+                {experience.map((exp, idx) => (
+                  <div key={idx}>
+                    <div className="flex justify-between font-semibold text-zinc-100">
+                      <span>{exp.company} <span className="font-normal text-zinc-400">| {exp.badge}</span></span>
+                      <span className="font-mono text-zinc-400 text-xs">{exp.location}</span>
+                    </div>
+                    <div className="flex justify-between text-xs text-zinc-300 italic mb-1 font-mono">
+                      <span>{exp.role}</span>
+                      <span>{exp.period}</span>
+                    </div>
+                    <ul className="list-disc pl-4 space-y-1 text-xs text-zinc-300">
+                      {exp.points.map((p, pIdx) => (
+                        <li key={pIdx}>{p}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Projects */}
           <div>
@@ -99,6 +131,39 @@ export default function ResumeModal({ isOpen, onClose }) {
               ))}
             </div>
           </div>
+
+          {/* Open Source Contribution */}
+          {openSource && openSource.length > 0 && (
+            <div>
+              <h2 className="text-xs font-bold uppercase tracking-wider text-white border-b border-zinc-800 pb-1 mb-2 font-mono">
+                Open Source Contribution
+              </h2>
+              <div className="space-y-3">
+                {openSource.map((os, idx) => (
+                  <div key={idx}>
+                    <div className="flex justify-between font-semibold text-zinc-100">
+                      <span className="flex items-center gap-1.5">
+                        <GitPullRequest className="w-3.5 h-3.5 text-indigo-400" />
+                        {os.project} – {os.role}
+                      </span>
+                      <a href={os.prUrl} target="_blank" rel="noreferrer" className="text-sky-400 text-xs font-mono hover:underline inline-flex items-center gap-0.5">
+                        <span>{os.badge}</span>
+                        <ExternalLink className="w-2.5 h-2.5" />
+                      </a>
+                    </div>
+                    <div className="text-[11px] font-mono italic text-zinc-400 mb-1">
+                      {os.tech.join(', ')}
+                    </div>
+                    <ul className="list-disc pl-4 space-y-1 text-xs text-zinc-300">
+                      {os.points.map((p, pIdx) => (
+                        <li key={pIdx}>{p}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Education */}
           <div>
@@ -179,3 +244,4 @@ export default function ResumeModal({ isOpen, onClose }) {
     </div>
   );
 }
+

@@ -1,25 +1,57 @@
 export const personal = {
-  name: "Nandan Sharma",
-  title: "Software Engineer",
-  subtitle: "AI Automation & Backend Systems",
+  name: "Nandan Kumar Sharma",
+  shortName: "Nandan Sharma",
+  title: "AI Engineer",
+  subtitle: "Python, RAG & Agentic AI | Backend Development",
   location: "Bengaluru, Karnataka, India",
   email: "nandan.sharma.tech@gmail.com",
   phone: "+91-8970243018",
   github: "https://github.com/nandan91531",
-  linkedin: "https://linkedin.com/in/nandan-sharma-b4a472288",
+  linkedin: "https://linkedin.com/in/nandan-sharma-b4a472288/",
   // Web3Forms Access Key for silent background email delivery directly to nandan.sharma.tech@gmail.com
   web3formsKey: "94596bdf-9d21-4f2f-ac13-86b8d0876bf4",
   college: "Bangalore Institute of Technology",
-  degree: "Bachelor of Engineering in Electronics & Communication",
-  period: "2023 – 2027",
+  degree: "Bachelor of Engineering in Electronics & Communication Engineering",
+  period: "2023 – Present",
   cgpa: "8.25 / 10",
-  summary: "Electronics and Communication Engineering undergraduate with hands-on experience building Python-based software, multi-agent AI systems, MCP integrations, and scalable backend applications. Strong foundation in Python, SQL, REST APIs, Data Structures, DBMS, and practical experience developing LangGraph, RAG, and LLM-powered solutions."
+  summary: "AI Engineer focused on building Python-based RAG applications, agentic AI systems, and scalable backend solutions. Hands-on experience with LangGraph, MCP, FastAPI, vector databases, LLM evaluation, guardrails, and human-in-the-loop workflows. Demonstrated engineering skills through end-to-end AI projects and a merged open-source contribution to Haystack, backed by strong foundations in DSA, OOP, DBMS, and SQL."
 };
 
 export const stats = [
-  { value: "250+", label: "DSA Questions Solved" },
-  { value: "50+", label: "LeetCode SQL 50" },
-  { value: "8.25", label: "B.E. CGPA" },
+  { value: "250+", label: "DSA Problems Solved" },
+  { value: "Merged PR", label: "deepset Haystack (#13755)" },
+  { value: "8.25", label: "B.E. CGPA (BIT)" },
+];
+
+export const experience = [
+  {
+    company: "Bluestock Fintech",
+    badge: "Offer Letter",
+    role: "Data Analyst Intern",
+    period: "Nov 2026 – Jan 2027",
+    location: "Bengaluru, Karnataka",
+    points: [
+      "Analyze financial and stock market datasets to identify trends, patterns, and actionable business insights.",
+      "Perform data cleaning, preprocessing, and exploratory data analysis (EDA) using Python and Pandas.",
+      "Use SQL to query, organize, and analyze structured financial data.",
+      "Work on financial metrics, data visualization, and analytical reporting to support data-driven decision making."
+    ]
+  }
+];
+
+export const openSource = [
+  {
+    project: "Haystack (deepset-ai)",
+    badge: "Merged PR #13755",
+    prUrl: "https://github.com/deepset-ai/haystack/pull/13755",
+    role: "Open Source Contributor",
+    tech: ["Python", "Pytest", "Dataclasses", "Vector Stores"],
+    summary: "Fixed unintended metadata mutation in InMemoryDocumentStore and reinforced vector store document isolation.",
+    points: [
+      "Fixed unintended metadata mutation in InMemoryDocumentStore.update_by_filter() using dataclasses.replace(), preventing changes to original Document objects and unintended side effects across shared document stores.",
+      "Added regression tests to verify document isolation and metadata consistency; validated with 421 tests passed, 8 skipped, along with strict formatting checks."
+    ]
+  }
 ];
 
 export const projects = [
@@ -27,14 +59,12 @@ export const projects = [
     title: "Lectura AI",
     subtitle: "YouTube & Lecture Study Assistant",
     period: "2026",
-    tech: ["Python", "OpenAI Whisper", "LangChain", "ChromaDB", "Hugging Face", "Mistral AI", "FastAPI"],
-    description: "AI-powered study assistant converting video and audio into timestamped transcripts, smart summaries, and interactive RAG Q&A.",
+    tech: ["Python", "FastAPI", "Whisper", "FFmpeg", "yt-dlp", "ChromaDB", "Hugging Face", "Mistral AI", "Docker"],
+    description: "An end-to-end audio-to-RAG study assistant converting video and audio into timestamped transcripts, grounded Mistral summaries, and interactive Q&A.",
     points: [
-      "Developed an AI-powered assistant that converts YouTube videos or local audio into timestamped lecture transcripts using OpenAI Whisper.",
-      "Built a RAG pipeline using Hugging Face embeddings and ChromaDB to retrieve relevant context for Mistral-powered Q&A.",
-      "Validated the pipeline across multiple lecture videos and integrated AI summaries, study questions, interactive Q&A, and PDF/TXT exports.",
-      "Exposed the pipeline through FastAPI REST endpoints.",
-      "Split long audio into 10-minute chunks and merged section-wise LLM summaries into one final summary."
+      "Built an end-to-end audio-to-RAG pipeline using Whisper, FFmpeg and yt-dlp to generate timestamped lecture transcripts, chunk and index content using Hugging Face embeddings and ChromaDB.",
+      "Developed grounded question-answering using Mistral with semantic retrieval, generating answers linked to relevant lecture timestamps for source traceability.",
+      "Evaluated RAG quality using Contextual Precision, Contextual Recall, Faithfulness and Answer Relevancy, assessing retrieval quality and grounded response generation across lectures of varying lengths."
     ],
     github: "https://github.com/nandan91531",
     liveDemo: "https://lectura-ai-youtube.onrender.com/",
@@ -42,18 +72,14 @@ export const projects = [
   },
   {
     title: "TripMate AI",
-    subtitle: "MCP-Based Multi-Agent Travel Planning System",
+    subtitle: "MCP Multi-Agent Travel Planner",
     period: "2026",
-    tech: ["Python", "FastAPI", "LangGraph", "LangChain", "Groq", "MCP", "PostgreSQL", "Tavily", "AviationStack", "OpenWeather", "Docker"],
-    description: "An AI-powered multi-agent travel planning system using LangGraph and Model Context Protocol (MCP) to autonomously orchestrate flights, hotels, weather, budget, and itineraries.",
+    tech: ["LangGraph", "MCP (Model Context Protocol)", "LangChain", "Groq", "FastAPI", "PostgreSQL", "Docker", "Tavily", "AviationStack", "OpenWeather"],
+    description: "An autonomous multi-agent travel planning system orchestrating flight, hotel, weather, and budget tools via a supervisor-driven workflow.",
     points: [
-      "Developed an AI-powered multi-agent travel planning system using LangGraph to coordinate specialized agents for flight information, hotel discovery, weather analysis, budget estimation, and itinerary generation.",
-      "Implemented a supervisor-based routing mechanism with input guardrails to dynamically select relevant agents based on user travel requirements.",
-      "Integrated external services through MCP (Model Context Protocol), including Tavily for hotel discovery, AviationStack for airport and airline information, and a custom OpenWeather MCP server for weather and forecast data.",
-      "Designed a shared workflow state to exchange information between agents and generate context-aware, budget-conscious travel itineraries.",
-      "Implemented Human-in-the-Loop approval using LangGraph interrupts, allowing users to review, approve, or request revisions to generated itineraries.",
-      "Integrated PostgreSQL checkpointing to persist workflow state and support resumption of interrupted conversations.",
-      "Built REST APIs using FastAPI and containerized the application with Docker for cloud deployment."
+      "Built a multi-agent travel planning system using LangGraph and MCP, orchestrating flight, hotel, weather and budget-related tools through a supervisor-driven workflow.",
+      "Implemented dynamic agent routing, input guardrails, Human-in-the-Loop approval using LangGraph interrupts and PostgreSQL checkpointing for resumable workflows.",
+      "Evaluated agent responses using LLM-as-a-Judge across correctness, relevance and coherence, alongside task completion rate and workflow latency."
     ],
     github: "https://github.com/nandan91531/Tripmate-AI",
     liveDemo: "https://tripmate-ai-khiv.onrender.com",
@@ -61,16 +87,14 @@ export const projects = [
   },
   {
     title: "Regression Guard",
-    subtitle: "AI-Assisted Regression Test Generator",
-    period: "2026 – Present",
-    tech: ["Python", "Git", "Ollama", "pytest", "Prompt Engineering", "Quality Assurance"],
-    description: "An AI-assisted tool that analyzes buggy and fixed Git commits to automatically generate regression test suites.",
+    subtitle: "AI-Powered Automated Regression Testing Agent",
+    period: "2025",
+    tech: ["Python", "Ollama", "Llama 3.2", "Git", "pytest", "Prompt Engineering"],
+    description: "An automated LLM pipeline analyzing buggy and fixed Git commits to synthesize targeted boundary and regression test suites.",
     points: [
-      "Engineered an automated tool that analyzes buggy and fixed Git commits to synthesize targeted regression tests.",
-      "Designed constrained LLM prompting and automated validation to ensure tests fail on buggy code and pass on the fixed version, with feedback-based retries.",
-      "Generated validation reports and benchmarked workflows on real code changes from the open-source humanize library.",
-      "Masked expected values in pytest failure logs before prompting to prevent answer leakage into generated tests.",
-      "Built a CLI and a web UI with live log streaming and support for selectable local Ollama models."
+      "Developed an LLM-powered test generation pipeline that analyzes Git source-code diffs and generates targeted boundary and regression test cases using Ollama.",
+      "Implemented isolated dual-workspace testing against buggy and fixed commits, enforcing a FAIL-to-PASS invariant to validate generated tests against actual code changes.",
+      "Built a self-healing test refinement loop using Pytest traceback feedback with up to three retries, evaluating test effectiveness on real-world code changes from the Humanize library."
     ],
     github: "https://github.com/nandan91531",
     featured: true
@@ -111,14 +135,11 @@ export const projects = [
 ];
 
 export const skills = {
-  "Programming": ["Python", "C++", "SQL"],
-  "AI & Generative AI": ["LangGraph", "MCP (Model Context Protocol)", "LLMs", "RAG", "Prompt Engineering", "Ollama", "OpenAI Whisper", "Hugging Face", "LangChain", "Groq"],
-  "Machine Learning & Data": ["XGBoost", "SHAP", "Scikit-learn", "Pandas", "NumPy", "Text Embeddings", "Semantic Search", "Matplotlib", "Power BI"],
-  "Backend & APIs": ["FastAPI", "Flask", "REST APIs", "Multithreading"],
-  "Databases & Storage": ["PostgreSQL", "MySQL", "ChromaDB (Vector DB)", "SQLite"],
-  "Testing & Automation": ["pytest", "Regression Testing", "Requests", "Web Scraping", "BeautifulSoup"],
-  "Deployment & Tools": ["Docker", "Git", "GitHub", "Render", "Railway", "Vercel", "VS Code", "Jupyter Notebook"],
-  "Core Computer Science": ["Data Structures & Algorithms", "OOP", "DBMS", "Operating Systems", "Computer Networks"]
+  "Languages & Core CS": ["Python", "SQL", "Data Structures & Algorithms (DSA)", "OOP", "DBMS", "Operating Systems"],
+  "Agentic AI & LLMs": ["Multi-Agent Systems", "LangGraph", "Human-in-the-Loop (HITL)", "LangChain", "Guardrails", "Prompt Engineering", "Groq", "OpenAI", "Gemini", "Hugging Face", "Ollama"],
+  "RAG & Vector Search": ["Retrieval-Augmented Generation (RAG)", "Text Embeddings", "Vector Search", "ChromaDB", "OpenAI Whisper"],
+  "Backend & Data Validation": ["FastAPI", "Flask", "REST APIs", "Asynchronous Programming", "Pydantic", "Input/Output Validation", "PostgreSQL", "MySQL", "SQLite"],
+  "ML, Testing & DevOps": ["Scikit-learn", "Pandas", "NumPy", "pytest", "Docker", "Cloud Deployment", "Git", "GitHub", "Linux"]
 };
 
 export const education = [
@@ -126,7 +147,7 @@ export const education = [
     institution: "Bangalore Institute of Technology",
     location: "Bengaluru, Karnataka",
     degree: "Bachelor of Engineering in Electronics & Communication Engineering",
-    period: "2023 – 2027",
+    period: "2023 – Present",
     score: "CGPA: 8.25 / 10",
     logo: "/bit-logo.png"
   },
@@ -149,34 +170,38 @@ export const education = [
 ];
 
 export const certifications = [
-  { title: "Getting Started with Generative AI", issuer: "IBM", logo: "/ibm-logo.svg" },
-  { title: "Tata GenAI Powered Data Analytics Job Simulation", issuer: "Tata Group", logo: "/tata-logo.svg" },
+  { title: "Develop Generative AI Applications", issuer: "IBM", logo: "/ibm-logo.svg" },
+  { title: "RAG & Agentic AI", issuer: "IBM", logo: "/ibm-logo.svg" },
+  { title: "Google AI Fundamentals", issuer: "Google", logo: "/google-logo.svg" },
+  { title: "Agentic AI Certified Foundations Associate", issuer: "Oracle", logo: "/oracle-logo.svg" },
+  { title: "AI for Data Analysis", issuer: "Google", logo: "/google-logo.svg" },
   { title: "Docker Essentials: A Developer Introduction", issuer: "IBM", logo: "/ibm-logo.svg" },
-  { title: "The Ultimate Job Ready Data Science Course", issuer: "CodeWithHarry", logo: "/cwh-logo.svg" }
+  { title: "The Ultimate Job Ready Data Science Course", issuer: "CodeWithHarry", logo: "/cwh-logo.svg" },
+  { title: "GenAI Powered Data Analytics Job Simulation", issuer: "Tata Group", logo: "/tata-logo.svg" }
 ];
 
 export const achievements = [
-  "Solved 250+ DSA problems covering data structures, algorithmic optimization, and problem solving.",
-  "Solved 50 SQL problems from LeetCode SQL 50 study plan."
+  "Solved 250+ DSA problems across LeetCode and takeUforward; completed LeetCode SQL 50.",
+  "Merged Open Source Contribution into deepset-ai/haystack (PR #13755) for vector store metadata isolation."
 ];
 
 export const leadership = [
   {
-    role: "Project Team Leader",
+    role: "Engineering Team Lead",
     type: "team",
-    tag: "Engineering Lead",
-    description: "Leading the final-year ECG project team and coordinating end-to-end project development, architecture, and milestone delivery."
+    tag: "ECG Architecture",
+    description: "Coordinating ECG project architecture, team milestones, and end-to-end engineering development."
   },
   {
-    role: "Technical & Peer Mentor",
+    role: "Technical Peer Mentor",
     type: "peer",
-    tag: "Peer Mentorship",
-    description: "Mentoring junior students in college coursework, exam preparation, and hands-on technical skills across Python, DSA, and Machine Learning."
+    tag: "Core Mentorship",
+    description: "Mentoring junior students in Python, Data Structures & Algorithms, and Machine Learning foundations."
   },
   {
     role: "Sports & Chess Enthusiast",
     type: "sports",
-    tag: "Sports & Chess",
-    description: "Won school-level racing and cricket competitions. Passionate chess player who loves tactical calculation, strategic openings, and mental endurance."
+    tag: "Competitions & Strategy",
+    description: "School-level cricket and racing competition winner; avid chess player passionate about tactical calculation."
   }
 ];
