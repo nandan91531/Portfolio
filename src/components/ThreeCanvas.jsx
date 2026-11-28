@@ -11,12 +11,12 @@ export default function ThreeCanvas() {
     // 1. Scene, Camera, Renderer
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
-      55,
+      60,
       window.innerWidth / window.innerHeight,
       0.1,
       1000
     );
-    camera.position.z = 28;
+    camera.position.z = 35;
 
     const renderer = new THREE.WebGLRenderer({
       alpha: true,
@@ -27,56 +27,53 @@ export default function ThreeCanvas() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     currentMount.appendChild(renderer.domElement);
 
-    // 2. 3D Particle Constellation (Sphere + Deep Galaxy)
-    const particleCount = 1400;
+    // 2. Soft Ambient Deep-Space Particle Field (No distracting wireframes in center)
+    const particleCount = 700;
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
 
-    // Color palette: deep icy blue, violet, and crisp white
-    const color1 = new THREE.Color(0x38bdf8); // sky blue
-    const color2 = new THREE.Color(0x818cf8); // indigo
-    const color3 = new THREE.Color(0xe0e7ff); // light violet white
+    const color1 = new THREE.Color(0x38bdf8); // soft sky blue
+    const color2 = new THREE.Color(0x818cf8); // soft indigo
+    const color3 = new THREE.Color(0x94a3b8); // soft slate
 
     for (let i = 0; i < particleCount; i++) {
-      // Create a spherical constellation with layered depth
-      const radius = 12 + Math.random() * 22;
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos((Math.random() * 2) - 1);
+      // Distribute particles wider apart and push away from dead-center text area
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 15 + Math.random() * 35;
+      
+      positions[i * 3] = Math.cos(angle) * distance;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 50;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 30;
 
-      positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
-      positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
-      positions[i * 3 + 2] = radius * Math.cos(phi);
-
-      // Color variation
-      const mixedColor = Math.random() > 0.6 ? color1 : (Math.random() > 0.5 ? color2 : color3);
-      colors[i * 3] = mixedColor.r;
-      colors[i * 3 + 1] = mixedColor.g;
-      colors[i * 3 + 2] = mixedColor.b;
+      const col = Math.random() > 0.6 ? color1 : (Math.random() > 0.4 ? color2 : color3);
+      colors[i * 3] = col.r;
+      colors[i * 3 + 1] = col.g;
+      colors[i * 3 + 2] = col.b;
     }
 
     const particleGeometry = new THREE.BufferGeometry();
     particleGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     particleGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
-    // Particle Texture circle
+    // Circular soft glow particle texture
     const canvas = document.createElement('canvas');
-    canvas.width = 16;
-    canvas.height = 16;
+    canvas.width = 32;
+    canvas.height = 32;
     const ctx = canvas.getContext('2d');
-    const gradient = ctx.createRadialGradient(8, 8, 0, 8, 8, 8);
-    gradient.addColorStop(0, 'rgba(255,255,255,1)');
-    gradient.addColorStop(0.5, 'rgba(129, 140, 248, 0.7)');
-    gradient.addColorStop(1, 'rgba(0,0,0,0)');
+    const gradient = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+    gradient.addColorStop(0, 'rgba(255, 255, 255, 1)');
+    gradient.addColorStop(0.3, 'rgba(129, 140, 248, 0.6)');
+    gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
     ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, 16, 16);
+    ctx.fillRect(0, 0, 32, 32);
     const pTexture = new THREE.CanvasTexture(canvas);
 
     const particleMaterial = new THREE.PointsMaterial({
-      size: 0.28,
+      size: 0.35,
       vertexColors: true,
       map: pTexture,
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.45,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -84,46 +81,7 @@ export default function ThreeCanvas() {
     const particles = new THREE.Points(particleGeometry, particleMaterial);
     scene.add(particles);
 
-    // 3. Central 3D Geometric Neural Core (Wireframe Icosahedron + Outer Rings)
-    const coreGroup = new THREE.Group();
-
-    // Geometric polyhedra wireframe
-    const icoGeo = new THREE.IcosahedronGeometry(7, 1);
-    const icoMat = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.12,
-    });
-    const icoMesh = new THREE.Mesh(icoGeo, icoMat);
-    coreGroup.add(icoMesh);
-
-    // Elegant 3D orbital rings
-    const ringGeo1 = new THREE.TorusGeometry(10.5, 0.03, 16, 100);
-    const ringMat1 = new THREE.MeshBasicMaterial({
-      color: 0x818cf8,
-      transparent: true,
-      opacity: 0.25,
-    });
-    const ring1 = new THREE.Mesh(ringGeo1, ringMat1);
-    ring1.rotation.x = Math.PI / 3;
-    ring1.rotation.y = Math.PI / 6;
-    coreGroup.add(ring1);
-
-    const ringGeo2 = new THREE.TorusGeometry(13, 0.02, 16, 100);
-    const ringMat2 = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
-      transparent: true,
-      opacity: 0.18,
-    });
-    const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
-    ring2.rotation.x = -Math.PI / 4;
-    ring2.rotation.z = Math.PI / 3;
-    coreGroup.add(ring2);
-
-    scene.add(coreGroup);
-
-    // 4. Mouse Interactive Parallax
+    // 3. Mouse Interactive Gentle Drift
     let mouseX = 0;
     let mouseY = 0;
     let targetX = 0;
@@ -145,7 +103,7 @@ export default function ThreeCanvas() {
 
     window.addEventListener('resize', handleResize);
 
-    // 5. Animation Loop
+    // 4. Animation Loop
     let animationFrameId;
     let clock = new THREE.Clock();
 
@@ -153,30 +111,22 @@ export default function ThreeCanvas() {
       animationFrameId = requestAnimationFrame(animate);
       const elapsedTime = clock.getElapsedTime();
 
-      // Smooth camera interpolation based on mouse
-      targetX = mouseX * 2.5;
-      targetY = mouseY * 2.5;
+      targetX = mouseX * 1.5;
+      targetY = mouseY * 1.5;
 
-      camera.position.x += (targetX - camera.position.x) * 0.03;
-      camera.position.y += (-targetY - camera.position.y) * 0.03;
+      camera.position.x += (targetX - camera.position.x) * 0.02;
+      camera.position.y += (-targetY - camera.position.y) * 0.02;
       camera.lookAt(0, 0, 0);
 
-      // Continuous slow 3D rotation
-      particles.rotation.y = elapsedTime * 0.04;
-      particles.rotation.x = elapsedTime * 0.02;
-
-      icoMesh.rotation.y = -elapsedTime * 0.06;
-      icoMesh.rotation.x = elapsedTime * 0.04;
-
-      ring1.rotation.z = elapsedTime * 0.05;
-      ring2.rotation.y = -elapsedTime * 0.07;
+      // Very gentle, soothing drift
+      particles.rotation.y = elapsedTime * 0.015;
+      particles.rotation.x = elapsedTime * 0.008;
 
       renderer.render(scene, camera);
     };
 
     animate();
 
-    // Cleanup
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('resize', handleResize);
@@ -188,12 +138,6 @@ export default function ThreeCanvas() {
 
       particleGeometry.dispose();
       particleMaterial.dispose();
-      icoGeo.dispose();
-      icoMat.dispose();
-      ringGeo1.dispose();
-      ringMat1.dispose();
-      ringGeo2.dispose();
-      ringMat2.dispose();
       renderer.dispose();
     };
   }, []);
@@ -201,9 +145,8 @@ export default function ThreeCanvas() {
   return (
     <div
       ref={mountRef}
-      className="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-60"
+      className="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-50"
       aria-hidden="true"
     />
   );
 }
-

@@ -95,11 +95,11 @@ export default function Education() {
           {education.map((edu, idx) => (
             <TiltCard
               key={idx}
-              className="p-5 rounded-xl bg-zinc-900/40 border border-zinc-800/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+              className="p-5 rounded-2xl bg-[#0e1322] border border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-lg"
             >
               <div className="flex items-center gap-4">
                 {edu.logo && (
-                  <div className="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow-md border border-zinc-700/50">
+                  <div className="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow-md border border-slate-700/50">
                     <img
                       src={edu.logo}
                       alt={`${edu.institution} Logo`}
@@ -108,21 +108,21 @@ export default function Education() {
                   </div>
                 )}
                 <div>
-                  <h3 className="text-base font-semibold text-white">
+                  <h3 className="text-base font-bold text-white">
                     {edu.institution}
                   </h3>
-                  <p className="text-sm text-zinc-300 mt-0.5">
+                  <p className="text-sm text-slate-200 mt-0.5 font-medium">
                     {edu.degree}
                   </p>
-                  <span className="text-xs text-zinc-400 font-mono">
+                  <span className="text-xs text-slate-400 font-mono">
                     {edu.location}
                   </span>
                 </div>
               </div>
 
               <div className="sm:text-right font-mono text-xs shrink-0 pl-16 sm:pl-0">
-                <div className="text-zinc-400">{edu.period}</div>
-                <div className="text-zinc-100 font-bold mt-0.5 text-sm">{edu.score}</div>
+                <div className="text-slate-400 font-medium">{edu.period}</div>
+                <div className="text-sky-400 font-bold mt-0.5 text-sm">{edu.score}</div>
               </div>
             </TiltCard>
           ))}
@@ -136,7 +136,7 @@ export default function Education() {
             <h2 className="text-2xl font-bold tracking-tight font-display text-white">
               Leadership & Extracurriculars
             </h2>
-            <p className="text-xs text-zinc-400 mt-0.5">
+            <p className="text-xs text-slate-400 mt-0.5">
               Team direction, peer mentorship, and competitive sports & chess.
             </p>
           </div>
@@ -146,13 +146,13 @@ export default function Education() {
           {leadership.map((item, idx) => (
             <TiltCard
               key={idx}
-              className="p-5 rounded-xl bg-zinc-900/50 border border-zinc-800/90 flex flex-col justify-between hover:border-zinc-700 transition-all shadow-md"
+              className="p-5 rounded-2xl bg-[#0e1322] border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition-all shadow-lg"
             >
               <div>
                 {/* Header: Small Micro-Graphic on Left, Compact Tag on Right */}
                 <div className="flex items-center justify-between gap-2 mb-4">
                   {getMicroIcon(item.type)}
-                  <span className="px-2.5 py-1 rounded-md bg-zinc-950/80 text-[11px] font-mono text-zinc-400 border border-zinc-800">
+                  <span className="px-2.5 py-1 rounded-md bg-[#070a12] text-[11px] font-mono text-slate-300 border border-slate-800 font-medium">
                     {item.tag}
                   </span>
                 </div>
@@ -160,7 +160,7 @@ export default function Education() {
                 <h3 className="text-sm font-bold text-white mb-2">
                   {item.role}
                 </h3>
-                <p className="text-xs text-zinc-300 leading-relaxed">
+                <p className="text-xs text-slate-200 leading-relaxed font-normal">
                   {item.description}
                 </p>
               </div>
@@ -174,18 +174,18 @@ export default function Education() {
         
         {/* Certifications */}
         <div>
-          <h3 className="text-sm font-semibold text-zinc-400 uppercase tracking-wider font-mono mb-4">
+          <h3 className="text-sm font-semibold text-slate-300 uppercase tracking-wider font-mono mb-4">
             Certifications
           </h3>
           <ul className="space-y-3">
             {certifications.map((c, idx) => (
               <li
                 key={idx}
-                className="p-3 rounded-xl bg-zinc-900/40 border border-zinc-800/80 hover:border-zinc-700 transition-all flex items-center justify-between gap-3 text-xs shadow-sm"
+                className="p-3.5 rounded-xl bg-[#0e1322] border border-slate-800 hover:border-slate-700 transition-all flex items-center justify-between gap-3 text-xs shadow-md"
               >
                 <div className="flex items-center gap-3">
                   {c.logo && (
-                    <div className="w-8 h-8 rounded-lg bg-white p-1 flex items-center justify-center shrink-0 shadow-sm border border-zinc-700/40">
+                    <div className="w-8 h-8 rounded-lg bg-white p-1 flex items-center justify-center shrink-0 shadow-sm border border-slate-700/40">
                       <img
                         src={c.logo}
                         alt={`${c.issuer} Logo`}
@@ -193,9 +193,9 @@ export default function Education() {
                       />
                     </div>
                   )}
-                  <span className="font-medium text-zinc-200">{c.title}</span>
+                  <span className="font-semibold text-slate-100">{c.title}</span>
                 </div>
-                <span className="text-zinc-400 font-mono text-[11px] shrink-0 pl-2">
+                <span className="text-slate-400 font-mono text-[11px] shrink-0 pl-2 font-medium">
                   {c.issuer}
                 </span>
               </li>
@@ -205,14 +205,14 @@ export default function Education() {
 
         {/* Problem Solving Milestones */}
         <div>
-          <h3 className="text-sm font-semibold text-zinc-400 uppercase tracking-wider font-mono mb-4">
+          <h3 className="text-sm font-semibold text-slate-300 uppercase tracking-wider font-mono mb-4">
             Problem Solving Milestones
           </h3>
           <ul className="space-y-3">
             {achievements.map((ach, idx) => (
               <li
                 key={idx}
-                className="p-3.5 rounded-lg bg-zinc-900/30 border border-zinc-800/80 text-xs text-zinc-300 leading-relaxed font-mono"
+                className="p-4 rounded-xl bg-[#0e1322] border border-slate-800 text-xs text-slate-200 leading-relaxed font-mono shadow-md font-medium"
               >
                 • {ach}
               </li>

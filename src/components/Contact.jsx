@@ -95,19 +95,19 @@ export default function Contact() {
         {/* Contact Links & Direct Details */}
         <div className="space-y-3.5">
           {/* Email card */}
-          <div className="p-4 rounded-xl bg-zinc-900/50 border border-zinc-800/90 flex items-center justify-between shadow-sm">
+          <div className="p-4 rounded-xl bg-[#0e1322] border border-slate-800 flex items-center justify-between shadow-md">
             <div>
-              <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider block">Email Address</span>
+              <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">Email Address</span>
               <a
                 href={`mailto:${personal.email}`}
-                className="text-sm font-semibold text-zinc-200 hover:text-white transition-colors"
+                className="text-sm font-semibold text-slate-100 hover:text-sky-400 transition-colors"
               >
                 {personal.email}
               </a>
             </div>
             <button
               onClick={copyEmail}
-              className="p-1.5 rounded-md hover:bg-zinc-800 text-zinc-400 hover:text-white transition-colors"
+              className="p-1.5 rounded-md hover:bg-slate-800 text-slate-300 hover:text-white transition-colors"
               title="Copy Email"
             >
               {copiedEmail ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
@@ -115,19 +115,19 @@ export default function Contact() {
           </div>
 
           {/* Phone card */}
-          <div className="p-4 rounded-xl bg-zinc-900/50 border border-zinc-800/90 flex items-center justify-between shadow-sm">
+          <div className="p-4 rounded-xl bg-[#0e1322] border border-slate-800 flex items-center justify-between shadow-md">
             <div>
-              <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider block">Phone / WhatsApp</span>
+              <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">Phone / WhatsApp</span>
               <a
                 href={`tel:${personal.phone}`}
-                className="text-sm font-semibold text-zinc-200 hover:text-white transition-colors"
+                className="text-sm font-semibold text-slate-100 hover:text-sky-400 transition-colors"
               >
                 {personal.phone}
               </a>
             </div>
             <button
               onClick={copyPhone}
-              className="p-1.5 rounded-md hover:bg-zinc-800 text-zinc-400 hover:text-white transition-colors"
+              className="p-1.5 rounded-md hover:bg-slate-800 text-slate-300 hover:text-white transition-colors"
               title="Copy Phone"
             >
               {copiedPhone ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
@@ -140,41 +140,41 @@ export default function Contact() {
               href={personal.github}
               target="_blank"
               rel="noreferrer"
-              className="flex-1 p-3 rounded-xl bg-zinc-900/50 border border-zinc-800/90 text-xs font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors flex items-center justify-center gap-1.5"
+              className="flex-1 p-3 rounded-xl bg-[#0e1322] border border-slate-800 text-xs font-semibold text-slate-200 hover:text-white hover:bg-slate-800 transition-colors flex items-center justify-center gap-1.5 shadow-sm"
             >
               <span>GitHub</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
             </a>
             <a
               href={personal.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="flex-1 p-3 rounded-xl bg-zinc-900/50 border border-zinc-800/90 text-xs font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors flex items-center justify-center gap-1.5"
+              className="flex-1 p-3 rounded-xl bg-[#0e1322] border border-slate-800 text-xs font-semibold text-slate-200 hover:text-white hover:bg-slate-800 transition-colors flex items-center justify-center gap-1.5 shadow-sm"
             >
               <span>LinkedIn</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
             </a>
           </div>
 
-          <div className="p-4 rounded-xl bg-zinc-900/30 border border-zinc-800/60 text-xs text-zinc-400 leading-relaxed">
-            💡 Messages sent through this form land directly in <strong className="text-zinc-200">{personal.email}</strong> without requiring any third-party email client.
+          <div className="p-4 rounded-xl bg-[#0e1322]/60 border border-slate-800 text-xs text-slate-300 leading-relaxed font-normal">
+            💡 Messages sent through this form land directly in <strong className="text-white font-semibold">{personal.email}</strong> without requiring any third-party email client.
           </div>
         </div>
 
         {/* Silent Direct Background Form */}
-        <div className="p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800/90 shadow-xl">
+        <div className="p-6 rounded-2xl bg-[#0e1322] border border-slate-800 shadow-xl">
           {status === 'success' ? (
             <div className="py-8 text-center space-y-3">
               <div className="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
               <h3 className="text-base font-bold text-white">Message Sent Successfully!</h3>
-              <p className="text-xs text-zinc-400 max-w-sm mx-auto leading-relaxed">
-                Thank you for reaching out! Your message was delivered directly to <span className="text-zinc-200 font-mono">{personal.email}</span>. I will get back to you shortly.
+              <p className="text-xs text-slate-300 max-w-sm mx-auto leading-relaxed">
+                Thank you for reaching out! Your message was delivered directly to <span className="text-white font-mono font-medium">{personal.email}</span>. I will get back to you shortly.
               </p>
               <button
                 onClick={() => setStatus('idle')}
-                className="mt-3 px-4 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-200 transition-colors"
+                className="mt-3 px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition-colors"
               >
                 Send Another Message
               </button>
@@ -182,49 +182,49 @@ export default function Contact() {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-mono text-zinc-400 mb-1">Your Name *</label>
+                <label className="block text-xs font-mono text-slate-300 mb-1 font-semibold">Your Name *</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Alex"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-sky-500 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#070a12] border border-slate-700/80 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-zinc-400 mb-1">Your Email *</label>
+                <label className="block text-xs font-mono text-slate-300 mb-1 font-semibold">Your Email *</label>
                 <input
                   type="email"
                   required
                   placeholder="alex@company.com"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-sky-500 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#070a12] border border-slate-700/80 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-zinc-400 mb-1">Message *</label>
+                <label className="block text-xs font-mono text-slate-300 mb-1 font-semibold">Message *</label>
                 <textarea
                   required
                   rows={4}
                   placeholder="Tell me about the role, project, or collaboration..."
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-sky-500 transition-colors resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#070a12] border border-slate-700/80 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-colors resize-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="w-full py-3 px-4 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md hover:scale-[1.01] disabled:opacity-50"
+                className="w-full py-3 px-4 rounded-lg bg-white hover:bg-slate-100 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md hover:scale-[1.01] disabled:opacity-50"
               >
                 {status === 'sending' ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin text-zinc-950" />
+                    <Loader2 className="w-4 h-4 animate-spin text-slate-950" />
                     <span>Sending message to inbox...</span>
                   </>
                 ) : (

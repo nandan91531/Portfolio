@@ -32,15 +32,15 @@ export default function Skills() {
         {Object.entries(skills).map(([category, items], idx) => (
           <TiltCard
             key={idx}
-            className={`p-5 rounded-2xl bg-zinc-900/50 border border-zinc-800/90 hover:border-zinc-700/90 transition-all shadow-xl backdrop-blur-md ${
+            className={`p-5 rounded-2xl bg-[#0e1322] border border-slate-800 hover:border-slate-700 transition-all shadow-xl ${
               idx === 0 ? 'md:col-span-2' : ''
             }`}
           >
-            <div className="flex items-center gap-2 mb-3.5 pb-2.5 border-b border-zinc-800/70">
-              <div className="p-1.5 rounded-lg bg-zinc-950 border border-zinc-800">
+            <div className="flex items-center gap-2.5 mb-3.5 pb-2.5 border-b border-slate-800">
+              <div className="p-1.5 rounded-lg bg-[#070a12] border border-slate-800">
                 {getCategoryIcon(category)}
               </div>
-              <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-zinc-300">
+              <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-200">
                 {category}
               </h3>
             </div>
@@ -49,7 +49,7 @@ export default function Skills() {
               {items.map((item, iIdx) => (
                 <span
                   key={iIdx}
-                  className="px-2.5 py-1 rounded-lg bg-zinc-950/80 text-zinc-200 text-xs font-mono border border-zinc-800/80 hover:border-sky-500/50 hover:text-white transition-all hover:scale-105"
+                  className="px-2.5 py-1 rounded-lg bg-[#070a12] text-slate-200 text-xs font-mono border border-slate-800 hover:border-sky-500/50 hover:text-white transition-all font-medium"
                 >
                   {item}
                 </span>

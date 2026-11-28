@@ -24,11 +24,8 @@ export default function Experience() {
         {openSource && openSource.map((os, idx) => (
           <TiltCard
             key={idx}
-            className="rounded-2xl p-6 sm:p-7 bg-gradient-to-br from-indigo-950/20 via-zinc-900/60 to-zinc-900/40 border border-indigo-500/30 hover:border-indigo-400/50 transition-all shadow-xl backdrop-blur-md relative overflow-hidden group"
+            className="rounded-2xl p-6 sm:p-7 bg-[#0e1322] border border-slate-800 hover:border-slate-700 transition-all shadow-xl relative overflow-hidden group"
           >
-            {/* Ambient accent background glow */}
-            <div className="absolute top-0 right-0 w-72 h-72 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none -z-10 group-hover:bg-indigo-500/15 transition-colors" />
-
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
               <div className="flex flex-wrap items-center gap-2.5">
                 <div className="p-2 rounded-lg bg-indigo-500/10 border border-indigo-500/30 text-indigo-400">
@@ -37,7 +34,7 @@ export default function Experience() {
                 <div>
                   <h3 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
                     <span>{os.project}</span>
-                    <span className="text-xs font-mono font-normal text-zinc-400">/ {os.role}</span>
+                    <span className="text-xs font-mono font-normal text-slate-300">/ {os.role}</span>
                   </h3>
                 </div>
                 <a
@@ -53,21 +50,21 @@ export default function Experience() {
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm text-zinc-300 mb-4 font-medium leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-200 mb-4 font-normal leading-relaxed">
               {os.summary}
             </p>
 
             {/* Code Diff Preview */}
-            <div className="mb-4 rounded-xl bg-zinc-950/90 border border-zinc-800/80 p-3.5 font-mono text-xs overflow-x-auto text-zinc-300">
-              <div className="flex items-center justify-between pb-2 mb-2 border-b border-zinc-800/60 text-[11px] text-zinc-500">
-                <span className="flex items-center gap-1.5 text-zinc-400">
+            <div className="mb-4 rounded-xl bg-[#070a12] border border-slate-800 p-3.5 font-mono text-xs overflow-x-auto text-slate-200">
+              <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-800/80 text-[11px] text-slate-400">
+                <span className="flex items-center gap-1.5 text-slate-300">
                   <GitCommit className="w-3 h-3 text-indigo-400" />
                   haystack/document_stores/in_memory/document_store.py
                 </span>
                 <span className="text-emerald-400 font-semibold">+421 passed, 8 skipped</span>
               </div>
               <div className="space-y-0.5 text-[11px] leading-relaxed">
-                <div className="text-red-400/90 bg-red-950/20 px-2 py-0.5 rounded font-mono">
+                <div className="text-red-400 bg-red-950/25 px-2 py-0.5 rounded font-mono">
                   - doc.meta.update(meta)  # Bug: unintended shared mutation
                 </div>
                 <div className="text-emerald-400 bg-emerald-950/25 px-2 py-0.5 rounded font-mono font-semibold">
@@ -79,18 +76,18 @@ export default function Experience() {
               </div>
             </div>
 
-            <ul className="space-y-2 text-xs sm:text-sm text-zinc-300 list-disc pl-4 leading-relaxed">
+            <ul className="space-y-2 text-xs sm:text-sm text-slate-200 list-disc pl-4 leading-relaxed font-normal">
               {os.points.map((pt, pIdx) => (
                 <li key={pIdx}>{pt}</li>
               ))}
             </ul>
 
-            <div className="mt-5 pt-4 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-3">
+            <div className="mt-5 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap gap-1.5">
                 {os.tech.map((t, tIdx) => (
                   <span
                     key={tIdx}
-                    className="px-2.5 py-0.5 rounded-md bg-zinc-950/80 text-zinc-300 font-mono text-[11px] border border-zinc-800"
+                    className="px-2.5 py-0.5 rounded-md bg-[#070a12] text-slate-200 font-mono text-[11px] border border-slate-800 font-medium"
                   >
                     {t}
                   </span>
@@ -114,7 +111,7 @@ export default function Experience() {
         {experience && experience.map((exp, idx) => (
           <TiltCard
             key={idx}
-            className="rounded-2xl p-6 sm:p-7 bg-zinc-900/50 border border-zinc-800/90 hover:border-zinc-700/90 transition-all shadow-xl backdrop-blur-md"
+            className="rounded-2xl p-6 sm:p-7 bg-[#0e1322] border border-slate-800 hover:border-slate-700 transition-all shadow-xl"
           >
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
               <div className="flex flex-wrap items-center gap-2.5">
@@ -124,21 +121,21 @@ export default function Experience() {
                 <div>
                   <h3 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
                     <span>{exp.company}</span>
-                    <span className="text-xs font-mono font-normal text-zinc-400">/ {exp.role}</span>
+                    <span className="text-xs font-mono font-normal text-slate-300">/ {exp.role}</span>
                   </h3>
                 </div>
                 <span className="px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-300 font-mono text-[10px] font-semibold border border-sky-500/30">
                   {exp.badge}
                 </span>
               </div>
-              <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
+              <div className="flex items-center gap-2 text-xs font-mono text-slate-300">
                 <span>{exp.location}</span>
                 <span>•</span>
-                <span className="text-zinc-300">{exp.period}</span>
+                <span className="text-slate-100 font-semibold">{exp.period}</span>
               </div>
             </div>
 
-            <ul className="mt-3 space-y-2 text-xs sm:text-sm text-zinc-300 list-disc pl-4 leading-relaxed">
+            <ul className="mt-3 space-y-2 text-xs sm:text-sm text-slate-200 list-disc pl-4 leading-relaxed font-normal">
               {exp.points.map((pt, pIdx) => (
                 <li key={pIdx}>{pt}</li>
               ))}
