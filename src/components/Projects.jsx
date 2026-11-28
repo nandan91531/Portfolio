@@ -9,14 +9,14 @@ export default function Projects() {
       <div className="flex items-center justify-between mb-8">
         <div>
           <h2 className="text-2xl font-bold tracking-tight font-display text-white">
-            Production & AI Systems
+            Projects
           </h2>
           <p className="text-zinc-400 text-xs sm:text-sm mt-1">
-            Real-world systems built with Multi-Agent LangGraph architectures, Model Context Protocol (MCP), RAG, and scalable backends.
+            Featured applications, tools, and open-source projects.
           </p>
         </div>
         <span className="text-xs text-zinc-500 font-mono hidden sm:inline">
-          {projects.length} Applications
+          {projects.length} Projects
         </span>
       </div>
 
