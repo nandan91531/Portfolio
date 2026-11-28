@@ -23,49 +23,54 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#060813] text-slate-100 font-sans selection:bg-sky-500 selection:text-black overflow-x-hidden">
-      {/* 1. Subtle Engineering Blueprint Grid */}
+    <div className="relative min-h-screen bg-[#070b18] text-slate-100 font-sans selection:bg-sky-500 selection:text-black overflow-x-hidden">
+      
+      {/* 1. Visible High-Tech Cyber Grid (Layered at z-0) */}
       <div 
-        className="fixed inset-0 pointer-events-none -z-20 bg-[linear-gradient(to_right,rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] [mask-image:radial-gradient(ellipse_80%_60%_at_50%_0%,#000_65%,transparent_100%)]" 
+        className="fixed inset-0 pointer-events-none z-0 bg-[linear-gradient(to_right,rgba(56,189,248,0.07)_1px,transparent_1px),linear-gradient(to_bottom,rgba(56,189,248,0.07)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_80%_65%_at_50%_0%,#000_75%,transparent_100%)]" 
         aria-hidden="true" 
       />
 
-      {/* 2. Interactive Cursor Spotlight Follower */}
+      {/* 2. Interactive Spotlight Follower (Vibrant cursor glow lighting up the grid) */}
       <div 
-        className="fixed inset-0 pointer-events-none -z-15 transition-opacity duration-300"
+        className="fixed inset-0 pointer-events-none z-0 transition-opacity duration-200"
         style={{
-          background: `radial-gradient(650px circle at ${mousePos.x}px ${mousePos.y}px, rgba(56, 189, 248, 0.07), transparent 80%)`,
+          background: `radial-gradient(600px circle at ${mousePos.x}px ${mousePos.y}px, rgba(56, 189, 248, 0.15), rgba(129, 140, 248, 0.08), transparent 75%)`,
         }}
         aria-hidden="true"
       />
 
-      {/* 3. Luminous Top Atmospheric Aurora */}
+      {/* 3. Luminous Atmospheric Aurora Beams across the top */}
       <div 
-        className="fixed top-0 inset-x-0 h-[500px] pointer-events-none -z-15 bg-[radial-gradient(ellipse_85%_65%_at_50%_-15%,rgba(56,189,248,0.18),rgba(99,102,241,0.12),rgba(147,51,234,0.05),transparent_80%)]" 
+        className="fixed top-0 inset-x-0 h-[520px] pointer-events-none z-0 bg-[radial-gradient(ellipse_90%_70%_at_50%_-20%,rgba(56,189,248,0.22),rgba(99,102,241,0.18),rgba(168,85,247,0.1),transparent_80%)]" 
         aria-hidden="true" 
       />
 
-      {/* Ambient Side Accent Orbs */}
+      {/* Glowing Ambient Corner Orbs */}
       <div 
-        className="fixed top-12 -left-28 w-[450px] h-[450px] pointer-events-none -z-15 bg-sky-500/10 rounded-full blur-[130px]" 
+        className="fixed -top-10 -left-20 w-[550px] h-[550px] pointer-events-none z-0 bg-sky-500/15 rounded-full blur-[140px]" 
         aria-hidden="true" 
       />
       <div 
-        className="fixed top-24 -right-28 w-[450px] h-[450px] pointer-events-none -z-15 bg-indigo-500/10 rounded-full blur-[140px]" 
+        className="fixed top-20 -right-20 w-[550px] h-[550px] pointer-events-none z-0 bg-indigo-500/15 rounded-full blur-[150px]" 
         aria-hidden="true" 
       />
       <div 
-        className="fixed bottom-0 inset-x-0 h-[380px] pointer-events-none -z-15 bg-[radial-gradient(ellipse_at_bottom,rgba(14,165,233,0.06),transparent_70%)]" 
+        className="fixed top-[45%] -left-32 w-[500px] h-[500px] pointer-events-none z-0 bg-purple-500/10 rounded-full blur-[140px]" 
+        aria-hidden="true" 
+      />
+      <div 
+        className="fixed bottom-0 inset-x-0 h-[400px] pointer-events-none z-0 bg-[radial-gradient(ellipse_at_bottom,rgba(14,165,233,0.1),transparent_70%)]" 
         aria-hidden="true" 
       />
 
-      {/* 4. High-Tech 3D Neural Constellation Graph */}
+      {/* 4. High-Tech 3D Neural Constellation Graph & Starfield (Layered at z-0) */}
       <ThreeCanvas />
 
       {/* Floating Island Navigation Dock */}
       <Navbar onOpenResume={() => setIsResumeOpen(true)} />
 
-      {/* Main Foreground Container */}
+      {/* Main Foreground Container (Elevated at z-10) */}
       <main id="header" className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 pt-8">
         <Header onOpenResume={() => setIsResumeOpen(true)} />
         <Experience />
