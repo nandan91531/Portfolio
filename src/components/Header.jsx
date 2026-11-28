@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Github, Linkedin, Mail, ArrowUpRight, Copy, Check, FileText, MapPin, Sparkles, Code2, Bot, Layers, Download, Terminal, CheckCircle2, Cpu, Award, GitPullRequest } from 'lucide-react';
 import { personal, stats } from '../data/portfolioData';
 import nandanPhoto from '../assets/nandan.jpg';
