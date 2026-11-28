@@ -78,7 +78,7 @@ export default function Contact() {
   return (
     <section id="contact" className="py-14 border-b border-zinc-800/80">
       <div className="flex items-center justify-between mb-2">
-        <h2 className="text-2xl font-bold tracking-tight text-white">
+        <h2 className="text-2xl font-bold tracking-tight font-display text-white">
           Get In Touch
         </h2>
         <span className="text-xs font-mono text-emerald-400 flex items-center gap-1.5">

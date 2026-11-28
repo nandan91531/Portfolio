@@ -8,7 +8,7 @@ export default function Projects() {
     <section id="projects" className="py-14 border-b border-zinc-800/80 relative">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-white">
+          <h2 className="text-2xl font-bold tracking-tight font-display text-white">
             Production & AI Systems
           </h2>
           <p className="text-zinc-400 text-xs sm:text-sm mt-1">

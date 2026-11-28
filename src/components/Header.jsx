@@ -32,7 +32,7 @@ export default function Header({ onOpenResume }) {
           </div>
 
           {/* Name & Headline */}
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-2">
+          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight font-display text-white mb-2">
             {personal.name}
           </h1>
           <p className="text-lg sm:text-xl font-semibold text-zinc-300 mb-4 flex flex-wrap items-center gap-2">

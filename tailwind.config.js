@@ -8,13 +8,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#09090b',
-        surface: '#121215',
-        'surface-hover': '#18181b',
-        border: '#27272a',
+        background: '#07090e',
+        surface: '#0d111a',
+        'surface-hover': '#131926',
+        border: '#1e2638',
       },
       fontFamily: {
-        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['Space Grotesk', 'Plus Jakarta Sans', 'sans-serif'],
         mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
       },
     },

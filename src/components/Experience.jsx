@@ -8,7 +8,7 @@ export default function Experience() {
     <section id="experience" className="py-14 border-b border-zinc-800/80 relative">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2.5">
+          <h2 className="text-2xl font-bold tracking-tight font-display text-white flex items-center gap-2.5">
             <span>Experience & Open Source</span>
             <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
           </h2>

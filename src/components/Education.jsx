@@ -88,7 +88,7 @@ export default function Education() {
       
       {/* Education */}
       <div className="mb-12">
-        <h2 className="text-xl font-bold tracking-tight text-white mb-6">
+        <h2 className="text-2xl font-bold tracking-tight font-display text-white mb-6">
           Education
         </h2>
         <div className="space-y-4">
@@ -133,7 +133,7 @@ export default function Education() {
       <div className="mb-12">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h2 className="text-xl font-bold tracking-tight text-white">
+            <h2 className="text-2xl font-bold tracking-tight font-display text-white">
               Leadership & Extracurriculars
             </h2>
             <p className="text-xs text-zinc-400 mt-0.5">

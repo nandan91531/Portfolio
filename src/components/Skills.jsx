@@ -5,7 +5,7 @@ export default function Skills() {
   return (
     <section className="py-12 border-b border-zinc-800/80">
       <div className="flex items-center justify-between mb-8">
-        <h2 className="text-xl font-bold tracking-tight text-white">
+        <h2 className="text-2xl font-bold tracking-tight font-display text-white">
           Technical Skills
         </h2>
         <span className="text-xs text-zinc-500 font-mono">
